@@ -23,4 +23,6 @@ uv run ruff format --check
 uv run lint-imports
 ```
 
-Las skills están en `.agents/skills/`. Los subagentes, en `.cursor/agents/` y `.opencode/agents/`. En OpenCode usa `/delivery-workflow`. Pensar: `/help-me-to-think`. Git: `/commit-changes` y `/launch-push` solo si lo pides. No instales el paquete APM completo: pisaría este ciclo.
+Git (solo si lo pides): cada fase va a rama `phase/NN-nombre`, se fusiona en `staging` y se sube `staging`; `main` solo si pides fusionar `staging` → `main`. Detalle: `docs/CICLO.md`.
+
+Las skills están en `.agents/skills/`. Los subagentes, en `.cursor/agents/` y `.opencode/agents/`. En OpenCode usa `/delivery-workflow`. Pensar: `/help-me-to-think`. No instales el paquete APM completo: pisaría este ciclo.

@@ -29,7 +29,7 @@ Ayuda de búsqueda de empleo para **una sola persona**, en su ordenador. Recoge 
 1. **Una persona, una máquina.** Los datos y el perfil son del titular del repo.
 2. **El humano candidata.** El software informa y ordena; no aplica ni escribe en nombre del usuario.
 3. **Documentación por fase.** La spec, el plan y las tasks ya viven en `docs/<fase>/`; el ciclo **no** las crea al arrancar.
-4. **Git a petición.** Commits y push solo cuando la persona lo pide en el chat.
+4. **Git a petición.** Commits y push solo cuando la persona lo pide. Flujo: rama `phase/NN-nombre` → `staging`; `main` solo si pide fusionar `staging` → `main` (detalle en `docs/CICLO.md`).
 5. **Huecos visibles.** Lo no decidido se lista como hueco; no se inventa para avanzar. Los de constitución están cerrados (véase abajo).
 6. **Prosa clara.** Documentación en español, sin citar números de issue ni URL de pull request en `README.md` ni en `docs/`.
 7. **Independencia de job-helper.** Este proyecto se reescribe; no se copia el código de referencias con GPL-3 u otras licencias que obliguen a derivar igual.

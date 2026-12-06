@@ -6,7 +6,7 @@ Se trabaja **una fase cada vez**. Un chat, una fase. Para otra: chat nuevo y «c
 
 ## Qué se ha quitado
 
-- Abrir issue, rama, commit vacío, pull request, revisores, `Closes #`, `Refs #`.
+- Abrir issue, rama al arrancar la fase, commit vacío, pull request, revisores, `Closes #`, `Refs #`.
 - Ronda 0 de `concept-developer` que escribe `## Spec`, `## Plan` y `## Tasks`.
 - `issue-spec`, huella de la plantilla de issue, `--revision`.
 - Ciclo lite: aquí cada fase ya trae las tres secciones completas.
@@ -75,7 +75,38 @@ Cuando no queda ninguna task de `code-developer` sin marcar:
 
 ## Git
 
-No `git init`, `add`, `commit`, `push`, ni la API de GitHub, salvo que la persona lo pida en el mensaje. Entonces: `commit-changes` (ficheros nombrados, pie `Phase: NN-nombre`, sin `Closes`/`Refs`) y, si pide publicar, `launch-push` (vale `main`). El rastro local es `TASKS.md` y `ROUNDS.md`.
+No `git init`, `add`, `commit`, `push`, ni la API de GitHub, salvo que la persona lo pida en el mensaje. El rastro principal del trabajo sigue siendo `TASKS.md` y `ROUNDS.md`. Sin issues ni pull requests.
+
+### Ramas
+
+| Rama | Rol |
+| --- | --- |
+| `main` | Estable; solo se actualiza cuando la persona pide fusionar `staging` → `main`. |
+| `staging` | Integración: recibe cada fase cerrada antes de llegar a `main`. |
+| `phase/NN-nombre` | Rama de trabajo al **subir** una fase (ej. `phase/01-esqueleto`). |
+
+### Subir una fase a git (petición explícita)
+
+Cuando pida guardar, subir o publicar **una fase** (no hace falta que esté en `main`):
+
+1. Actualiza `staging` con el remoto (`git fetch`; `git checkout staging`; `git merge origin/staging` o `git pull` si procede).
+2. Crea o actualiza la rama `phase/NN-nombre` desde `staging`.
+3. `commit-changes` con los ficheros nombrados de esa fase (pie `Phase: NN-nombre`, sin `Closes`/`Refs`).
+4. Fusiona `phase/NN-nombre` en `staging` (`git checkout staging`; `git merge phase/NN-nombre`).
+5. `launch-push` en `staging` (sube `staging` a `origin`).
+
+No hagas commit directo en `main` al cerrar una fase.
+
+### Pasar a `main` (petición explícita)
+
+Solo si lo pide (p. ej. «fusiona staging con main», «sube staging a main»):
+
+1. `git checkout main`; `git pull origin main`.
+2. `git merge staging` (sin force).
+3. `launch-push` en `main`.
+4. Vuelve a `staging` si vas a seguir integrando fases.
+
+Sin force push. Si hay conflicto, para y dilo.
 
 ## Skills auxiliares
 

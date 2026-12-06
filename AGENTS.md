@@ -12,7 +12,7 @@ Cuando la persona pide implementar o continuar una fase:
 
 1. Sigue `docs/CICLO.md` y la skill `delivery-workflow`.
 2. No crees spec, plan ni tasks. No abras issues ni pull requests.
-3. No uses git ni GitHub salvo que lo pida en el mismo mensaje.
+3. No uses git ni GitHub salvo que lo pida en el mismo mensaje. Al subir una fase: rama `phase/NN-nombre` → merge en `staging` → push `staging`. `main` solo si pide fusionar `staging` → `main` (`docs/CICLO.md`).
 4. Empieza en la primera casilla `- [ ]` de `docs/<fase>/TASKS.md`.
 5. Si la spec tiene huecos sin respuesta, para y pregunta.
 
@@ -39,7 +39,7 @@ En `.agents/skills/`:
 - `setup-constitution` — `docs/CONSTITUTION.md` si falta; no pisa este `AGENTS.md`
 - `setup-context7`, `configure-models`, `setup-auto-configure-models` — entorno (`setup-auto-configure-models` para si no hay `apm.yml`)
 - `setup-sandbox`, `expand-sandbox` — sandbox local
-- `commit-changes`, `launch-push` — git **solo** si la persona lo pide; sin `Closes #`
+- `commit-changes`, `launch-push` — git **solo** si la persona lo pide; sin `Closes #`; ver ramas en `docs/CICLO.md`
 
 En OpenCode hay un `/comando` por skill en `.opencode/commands/`.
 
