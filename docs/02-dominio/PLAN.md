@@ -2,7 +2,7 @@
 
 ### Análisis de impacto
 
-- **Archivos a crear:** `src/job_finder/domain/*.py` (modelos, exclusion, fit_score, shortlist, volume_budget, deduplication, text_match, profile_terms, seniority, modality)
+- **Archivos a crear:** `docs/ARCHITECTURE.md`; `src/job_finder/domain/*.py` (modelos, exclusion, fit_score, shortlist, volume_budget, deduplication, text_match, profile_terms, seniority, modality)
 - **Tests:** `tests/domain/test_*.py`
 
 ### Diseño técnico
@@ -23,16 +23,20 @@
 
 ### Capas
 
-Solo `domain` y `shared`.
+Mapa en `docs/ARCHITECTURE.md` (ronda 0). Código de esta fase: solo `domain` y `shared`.
 
 ### Traducción a tests
 
+- **Escenario 0:** Mapa → Comprobación de concepto (`docs/ARCHITECTURE.md`)
 - **Escenario 1:** Exclusión → `tests/domain/test_exclusion.py`
 - **Escenario 2:** Top 5 → `tests/domain/test_shortlist.py`
 - **Escenario 3:** Determinismo → `tests/domain/test_fit_score.py`
 
 ### Comprobación de concepto
 
+- **Documento:** `docs/ARCHITECTURE.md`
+  - **Tiene que decir:** rutas de capas, bootstrap como raíz de composición, notebooks como presentación, `uv run lint-imports`
+  - **Código:** `src/job_finder/` (esqueleto de la 01)
 - **Documento:** esta spec
   - **Tiene que decir:** seis notas, umbral, máximo cinco, sin I/O
   - **Código:** `src/job_finder/domain/`
@@ -40,6 +44,10 @@ Solo `domain` y `shared`.
 ### Estilo
 
 Ruff. Modelos frozen.
+
+### Ronda 0
+
+`docs/ARCHITECTURE.md` desde la plantilla, rellenado con el esqueleto.
 
 ### Ronda 1
 
