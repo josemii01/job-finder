@@ -1,0 +1,53 @@
+## Spec
+
+> Estado: **Borrador** · Creada: 2026-12-06 · Aprobada: — · Fase: 08 Memoria (opcional)
+
+### Metadata
+
+- **Componente(s) Afectado(s):** `infrastructure/ai/`, `application/semantic_memory.py`, `application/purge_old_offers.py`
+- **Impacto:** Medio
+
+### Requerimientos funcionales
+
+- [ ] **RF-01:** Memoria semántica local (Mem0 + Qdrant). Al guardar, sin inferencia: no extrae hechos ni usa el chat.
+- [ ] **RF-02:** Se envía a embeddings el texto del perfil y el título y la descripción de cada oferta evaluada. Id, empresa, URL y total son metadatos locales, no van en el texto enviado.
+- [ ] **RF-03:** El contacto de contratación no se persiste ni se envía.
+- [ ] **RF-04:** Cada oferta guardada lleva `saved_at`. A los 30 días queda bloqueada. El purge a mano borra las que ya cumplieron el plazo de conservación acordado.
+- [ ] **RF-05:** La shortlist funciona igual si esta fase no se hace.
+
+### Requerimientos no funcionales (límites)
+
+- [ ] **RNF-01:** LangChain/LangGraph/Mem0 solo en `ai/`.
+- [ ] **RNF-02:** Qdrant en localhost. Telemetría de Mem0 desactivada.
+- [ ] **RNF-03:** Tests sin Qdrant real (dobles).
+
+### Criterios de aceptación
+
+- **Escenario 1:** Guardar
+  - **Dado que:** se evaluó una oferta
+  - **Cuando:** se escribe en memoria
+  - **Entonces:** hay vector y metadatos; no hay `hiring_contact`
+
+- **Escenario 2:** Purge
+  - **Dado que:** hay ofertas con `saved_at` fuera de plazo
+  - **Cuando:** corre el purge
+  - **Entonces:** `removed` cuenta solo esas; el perfil no se toca
+
+- **Escenario 3:** Sin esta fase
+  - **Dado que:** no hay adaptador de memoria
+  - **Cuando:** se lista el día
+  - **Entonces:** la shortlist de la fase 04/07 sigue saliendo
+
+### Casos de borde y errores
+
+- [ ] **CB-01:** Oferta sin `saved_at`: el purge no la borra.
+- [ ] **CB-02:** Error de API de embeddings: no se filtra la clave en la traza (relanzar sin causa).
+
+### Huecos
+
+Proveedor concreto de embeddings (OpenCode u otro que decida la persona).
+
+### Documentos que mandan
+
+- `docs/00-constitucion/SPEC.md`
+- `docs/04-shortlist-falsa/SPEC.md`
