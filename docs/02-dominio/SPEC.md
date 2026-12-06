@@ -4,11 +4,12 @@
 
 ### Metadata
 
-- **Componente(s) Afectado(s):** `src/job_finder/domain/`, `tests/domain/`
+- **Componente(s) Afectado(s):** `src/job_finder/domain/`, `tests/domain/`, `docs/ARCHITECTURE.md`
 - **Impacto:** Alto
 
 ### Requerimientos funcionales
 
+- [ ] **RF-00:** Existe `docs/ARCHITECTURE.md` (plantilla `layered-architecture-guideline`): mapa de capas del esqueleto, sin `Por decidir` en las rutas. Se escribe **antes** del código de dominio.
 - [ ] **RF-01:** Modelos inmutables de criterio, oferta, subnotas y shortlist (`frozen=True`, sin campos extra).
 - [ ] **RF-02:** `exclude_offer` descarta por título, descripción, tecnologías, idiomas exigidos, seniority, empresas, sectores o tipo de contrato.
 - [ ] **RF-03:** Seis subnotas 0–100: stack, seniority, modalidad y ubicación, salario, confianza de empresa, tamaño. Total = suma ponderada. Los pesos suman 100.
@@ -24,6 +25,11 @@
 - [ ] **RNF-03:** Sin navegador ni ficheros en esta fase.
 
 ### Criterios de aceptación
+
+- **Escenario 0:** Mapa
+  - **Dado que:** el esqueleto de la fase 01 está en verde
+  - **Cuando:** se lee `docs/ARCHITECTURE.md`
+  - **Entonces:** hay rutas para shared, domain, application, infrastructure (browser, storage, ai), bootstrap, presentación (`notebooks/`) y tests; comando de fronteras `uv run lint-imports`
 
 - **Escenario 1:** Exclusión
   - **Dado que:** el título contiene una palabra excluida
@@ -63,3 +69,4 @@ Pesos: los seis de `criteria` deben sumar 100 (CB-01). Total = suma de (subnota 
 
 - `docs/00-constitucion/SPEC.md`
 - `docs/01-esqueleto/SPEC.md`
+- `docs/ARCHITECTURE.md` (tras TASK-02 de esta fase)

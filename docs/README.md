@@ -10,7 +10,7 @@ Se trabaja **una fase cada vez**, en este orden. La 08 y la 09 son opcionales. E
 | --- | --- | --- |
 | 00 | [00-constitucion](00-constitucion/) | Objetivo, alcance y principios |
 | 01 | [01-esqueleto](01-esqueleto/) | Paquete, capas y verificación |
-| 02 | [02-dominio](02-dominio/) | Exclusiones, rúbrica y top 5 |
+| 02 | [02-dominio](02-dominio/) | Mapa de capas (`ARCHITECTURE.md`), exclusiones, rúbrica y top 5 |
 | 03 | [03-datos-locales](03-datos-locales/) | Perfil, criterios, estado y bloqueo |
 | 04 | [04-shortlist-falsa](04-shortlist-falsa/) | Shortlist con ofertas de ejemplo |
 | 05 | [05-chrome](05-chrome/) | Chrome dedicado y parsers (AI job search) |
