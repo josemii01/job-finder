@@ -1,0 +1,16 @@
+# Criterios de ejemplo (ficticios). Copia a criteria.yaml; ese fichero no se versiona.
+
+preferences:
+  desired_seniority: mid
+  accepted_languages:
+    - es
+    - en
+  missing_salary_does_not_penalize: true
+
+weights:
+  stack: 30
+  seniority: 20
+  modality_location: 20
+  salary: 10
+  company_confidence: 10
+  size: 10

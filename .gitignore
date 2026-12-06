@@ -3,6 +3,8 @@
 .opencode/
 
 .env
+profile.md
+criteria.yaml
 .venv/
 __pycache__/
 *.pyc
