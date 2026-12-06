@@ -3,6 +3,8 @@
 .opencode/
 
 .env
+.env.*
+!.env.example
 profile.md
 criteria.yaml
 .venv/
@@ -10,6 +12,12 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
+.import_linter_cache/
+.ipynb_checkpoints/
 data/
 *.egg-info/
 dist/
+
+Thumbs.db
+Desktop.ini
+.DS_Store
