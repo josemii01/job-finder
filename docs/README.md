@@ -1,8 +1,10 @@
 # Documentos de trabajo
 
+Constitución del proyecto: [CONSTITUTION.md](CONSTITUTION.md).
+
 Cada fase tiene su spec, su plan y sus tasks. Cómo se implementa una fase (sin reescribir esos tres, sin git automático): [CICLO.md](CICLO.md). No hay issues ni pull requests de GitHub para el ciclo. Git solo cuando lo pida la persona.
 
-Se trabaja **una fase cada vez**, en este orden. La 08 y la 09 son opcionales. El producto usable llega al cerrar la 07. La 04 ya vale si las ofertas no salen de LinkedIn.
+Se trabaja **una fase cada vez**, en este orden. La 08 y la 09 son opcionales. El producto usable llega al cerrar la 07. La 04 ya vale con ofertas de ejemplo, sin LinkedIn. La recolección real es solo LinkedIn (fase 06).
 
 | Fase | Carpeta | Qué cierra |
 | --- | --- | --- |
@@ -11,8 +13,8 @@ Se trabaja **una fase cada vez**, en este orden. La 08 y la 09 son opcionales. E
 | 02 | [02-dominio](02-dominio/) | Exclusiones, rúbrica y top 5 |
 | 03 | [03-datos-locales](03-datos-locales/) | Perfil, criterios, estado y bloqueo |
 | 04 | [04-shortlist-falsa](04-shortlist-falsa/) | Shortlist con ofertas de ejemplo |
-| 05 | [05-chrome](05-chrome/) | Chrome dedicado y parsers HTML |
-| 06 | [06-recoleccion](06-recoleccion/) | Recolector LinkedIn y freno de riesgo |
+| 05 | [05-chrome](05-chrome/) | Chrome dedicado y parsers (AI job search) |
+| 06 | [06-recoleccion](06-recoleccion/) | Recolector LinkedIn `/jobs/search-results/` y freno |
 | 07 | [07-notebook](07-notebook/) | Notebook de cuatro celdas |
 | 08 | [08-memoria](08-memoria/) | Mem0 / Qdrant (opcional) |
 | 09 | [09-datos-personales](09-datos-personales/) | Qué se guarda y plazos (opcional) |

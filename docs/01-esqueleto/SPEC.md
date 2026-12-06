@@ -9,7 +9,7 @@
 
 ### Requerimientos funcionales
 
-- [ ] **RF-01:** El proyecto es un paquete Python gestionado con uv. El módulo se llama `job_finder` salvo que la constitución diga otro nombre.
+- [ ] **RF-01:** El proyecto es un paquete Python gestionado con uv. El módulo se llama `job_finder`.
 - [ ] **RF-02:** Existen las capas `shared`, `domain`, `application`, `infrastructure` (`browser`, `storage`, `ai`) y `bootstrap`.
 - [ ] **RF-03:** Hay plantillas `profile.example.md` y `criteria.example.yaml` con datos ficticios. `profile.md`, `criteria.yaml`, `.env` y `data/` no se versionan.
 - [ ] **RF-04:** `uv run pytest`, `uv run ruff check`, `uv run ruff format --check` y `uv run lint-imports` terminan bien sobre el esqueleto.
@@ -43,7 +43,7 @@
 
 ### Huecos
 
-Ninguno si se acepta `job_finder` y Python 3.13.
+Ninguno. Paquete `job_finder` y Python 3.13, según constitución.
 
 ### Documentos que mandan
 

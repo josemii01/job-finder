@@ -2,7 +2,7 @@
 
 ### Fase 1: Preparación
 
-- [ ] **TASK-01:** Decidir si esta fase entra ahora o tras usar ofertas reales. Si se aplaza, dejarlo escrito en el hueco.
+- [ ] **TASK-01:** Decidir si esta fase entra ahora o tras usar ofertas reales. Aplazada hasta tener ofertas reales o fase 08; no bloquea 01–07. DPIA: no formal. Encargo: OpenAI solo si 08 está activa.
   - **Agente:** `concept-developer`
   - **Ronda:** 0
 

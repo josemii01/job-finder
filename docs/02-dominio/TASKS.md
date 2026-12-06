@@ -11,7 +11,7 @@
 - [ ] **TASK-02:** Modelos inmutables y `exclude_offer`.
   - **Agente:** `code-developer`
   - **Ronda:** 1
-- [ ] **TASK-03:** Rúbrica de seis notas, shortlist, volumen y deduplicación.
+- [ ] **TASK-03:** Rúbrica de seis notas (fórmulas de la spec), shortlist, volumen y deduplicación.
   - **Agente:** `code-developer`
   - **Ronda:** 2
 

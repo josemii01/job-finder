@@ -8,7 +8,7 @@
 
 ### Fase 2: Implementación
 
-- [ ] **TASK-02:** Extractores de tarjeta y detalle + fixtures HTML.
+- [ ] **TASK-02:** Extractores de tarjeta y detalle + fixtures HTML de AI job search (anclas de la spec, no clases CSS).
   - **Agente:** `code-developer`
   - **Ronda:** 1
 - [ ] **TASK-03:** Script `open_chrome`, `ChromeSession`, detección de `li_at` y primer login a mano.

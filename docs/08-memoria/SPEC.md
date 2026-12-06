@@ -45,7 +45,7 @@
 
 ### Huecos
 
-Proveedor concreto de embeddings (OpenCode u otro que decida la persona).
+Ninguno. Proveedor de embeddings: **OpenAI**, modelo `text-embedding-3-small`. Clave `OPENAI_API_KEY` en `.env` (no versionada). El caso de uso no lee `.env`; `AiSettings` llega por parámetro desde bootstrap. Sin este proveedor no se activa la fase 08.
 
 ### Documentos que mandan
 

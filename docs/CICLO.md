@@ -1,6 +1,6 @@
 # Ciclo de implementación
 
-Adaptación de delivery-workflow para este repositorio. **Spec, plan y tasks ya están** en cada carpeta de fase. El ciclo **no los crea**. Git, GitHub y push **solo si la persona lo pide** en el chat.
+Adaptación de delivery-workflow para este repositorio. Las instrucciones ejecutables están en `.agents/skills/delivery-workflow/SKILL.md`. Los subagentes están en `.cursor/agents/` (Cursor) y `.opencode/agents/` (OpenCode). En OpenCode: `/delivery-workflow`. **Spec, plan y tasks ya están** en cada carpeta de fase. El ciclo **no los crea**. Git, GitHub y push **solo si la persona lo pide** en el chat.
 
 Se trabaja **una fase cada vez**. Un chat, una fase. Para otra: chat nuevo y «continúa fase NN» o «implementa fase NN».
 
@@ -75,7 +75,11 @@ Cuando no queda ninguna task de `code-developer` sin marcar:
 
 ## Git
 
-No `git init`, `add`, `commit`, `push`, ni la API de GitHub, salvo que la persona lo pida en el mensaje. El rastro local es `TASKS.md` y `ROUNDS.md`.
+No `git init`, `add`, `commit`, `push`, ni la API de GitHub, salvo que la persona lo pida en el mensaje. Entonces: `commit-changes` (ficheros nombrados, pie `Phase: NN-nombre`, sin `Closes`/`Refs`) y, si pide publicar, `launch-push` (vale `main`). El rastro local es `TASKS.md` y `ROUNDS.md`.
+
+## Skills auxiliares
+
+Pensar: `help-me-to-think`. Constitución si falta: `setup-constitution`. Context7, modelos y sandbox: sus `/setup-*` y `/configure-models`. No forman parte de cada ronda.
 
 ## Continuar
 

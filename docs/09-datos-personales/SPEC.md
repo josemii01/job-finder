@@ -12,7 +12,7 @@
 - [ ] **RF-01:** Un documento dice quién es responsable, qué datos hay (perfil propio y posibles nombres en ofertas), base jurídica y plazos.
 - [ ] **RF-02:** Dice qué sale de la máquina (embeddings, si la fase 08 existe) y qué no (`hiring_contact`, cookies, `.env`).
 - [ ] **RF-03:** Si el detalle de oferta lee equipos de contratación, hay aviso de que esos datos no se persisten.
-- [ ] **RF-04:** No afirma cumplimiento legal cerrado. Los huecos (contrato de encargo, transferencias) se nombran.
+- [ ] **RF-04:** No afirma cumplimiento legal cerrado. Nombra encargado (OpenAI si la fase 08 está activa), que el DPA no se verifica en este repositorio y que no hay DPIA formal.
 
 ### Requerimientos no funcionales (límites)
 
@@ -37,8 +37,13 @@
 
 ### Huecos
 
-- Verificación de contrato de encargo con el proveedor de embeddings, si se usa.
-- Si hace falta DPIA formal: lo decide la persona.
+Ninguno. Decisiones:
+
+- **DPIA formal:** no. Este producto es local y de una persona; el documento de la fase es registro de tratamiento, no certificación.
+- **Encargo:** si la fase 08 está activa, el encargado de embeddings es OpenAI. El contrato/DPA se acepta en la cuenta de OpenAI **antes** de la primera llamada; este repositorio no guarda ni verifica ese contrato.
+- Sin fase 08 no hay encargado de embeddings ni transferencias de texto de perfil/ofertas.
+
+El escenario 2 se cumple nombrando esas limitaciones, no dejando la decisión abierta.
 
 ### Documentos que mandan
 

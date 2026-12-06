@@ -40,12 +40,12 @@
 
 ### Casos de borde y errores
 
-- [ ] **CB-01:** `criteria.yaml` sin `accepted_languages`: no carga (o se documenta el default; no se inventa).
+- [ ] **CB-01:** `criteria.yaml` sin `accepted_languages`: no carga (campo obligatorio; sin valor por defecto).
 - [ ] **CB-02:** sqlite ausente: se crea al primer marcado.
 
 ### Huecos
 
-Ninguno.
+Ninguno. `accepted_languages` es obligatorio.
 
 ### Documentos que mandan
 

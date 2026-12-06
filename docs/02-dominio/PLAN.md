@@ -19,7 +19,7 @@
 
 ### Riesgos y mitigaciones
 
-- **Riesgo:** rúbrica ambigua → **Mitigación:** tabla de ejemplos en tests como contrato.
+- **Riesgo:** rúbrica ambigua → **Mitigación:** las fórmulas cerradas en la spec; tabla de ejemplos en tests como contrato.
 
 ### Capas
 

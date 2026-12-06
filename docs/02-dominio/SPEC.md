@@ -48,7 +48,16 @@
 
 ### Huecos
 
-Fórmulas exactas de cada subnota (umbrales de stack, mapa de seniority). Se fijan en esta fase y se testean.
+Ninguno. Fórmulas de subnota (contrato de tests en esta fase):
+
+- **Stack:** si no hay tecnologías exigidas en criterios, 100. Si las hay: `round(100 * coincidencias / exigidas)`, coincidencia por igualdad insensible a mayúsculas tras recortar espacios. Sin bonus por tecnologías extra de la oferta.
+- **Seniority:** se normaliza título y campo de seniority de la oferta a una banda: `intern` (intern, internship, becario, beca), `junior` (junior, jr), `mid` (mid, middle, mid-level, intermedio), `senior` (senior, sr), `staff` (staff, principal, lead). Orden: intern < junior < mid < senior < staff. Misma banda que `preferences.desired_seniority`: 100. Una banda de diferencia: 50. Dos o más: 0. Oferta sin banda reconocible: 40.
+- **Modalidad y ubicación:** 100 si la modalidad de la oferta está en las aceptadas **y** (la oferta es remota y remoto está aceptado, **o** la ubicación de la oferta contiene alguna ubicación aceptada, comparación insensible a mayúsculas). Si no: 0.
+- **Salario:** sin salario publicado: 100 si `missing_salary_does_not_penalize` es verdadero; si es falso, 50. Con salario: 100 si el mínimo publicado ≥ mínimo aceptado y el máximo publicado (o el único valor) ≤ máximo aceptado; 0 si el máximo publicado < mínimo aceptado; 70 si el mínimo publicado > máximo aceptado.
+- **Confianza de empresa:** 100 si el nombre de empresa coincide (insensible a mayúsculas) con una de confianza; 0 si coincide con una de desconfianza; 50 si no está en ninguna lista. Vacías ambas listas: 50.
+- **Tamaño:** 100 si el tamaño de la oferta está en los tamaños preferidos; 50 si el tamaño no viene; 0 si viene y no está en la lista. Lista de tamaños preferidos vacía: 50.
+
+Pesos: los seis de `criteria` deben sumar 100 (CB-01). Total = suma de (subnota × peso / 100), redondeo al entero más cercano.
 
 ### Documentos que mandan
 

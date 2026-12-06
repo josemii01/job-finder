@@ -21,7 +21,7 @@ Extractores puros sobre string HTML. `linkedin_jobs` aún no busca. Página tipa
 
 ### Riesgos y mitigaciones
 
-- **Riesgo:** acoplar a clases CSS de LinkedIn → **Mitigación:** fixtures sin esas clases.
+- **Riesgo:** acoplar a clases CSS hash de LinkedIn → **Mitigación:** fixtures con `componentkey`, `data-testid`, `aria-label` y `href` `/jobs/view/<id>`; un test falla si el fixture con ofertas rinde 0 tarjetas.
 
 ### Capas
 
@@ -45,7 +45,7 @@ Ruff. Playwright no sale de `browser/`.
 
 ### Ronda 1
 
-Extractores y fixtures.
+Extractores y fixtures de AI job search.
 
 ### Ronda 2
 

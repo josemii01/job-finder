@@ -28,12 +28,12 @@ Documentación.
 ### Traducción a tests
 
 - **Escenario 1:** Trazabilidad → Comprobación de concepto
-- **Escenario 2:** Huecos → Comprobación de concepto
+- **Escenario 2:** Limitaciones (DPA no verificado en el repo, sin DPIA formal) → Comprobación de concepto
 
 ### Comprobación de concepto
 
 - **Documento:** el de esta fase
-  - **Tiene que decir:** responsable, categorías, qué se envía, plazos, huecos
+  - **Tiene que decir:** responsable, categorías, qué se envía, plazos, OpenAI si 08, sin DPIA formal
   - **Código:** loaders, estado sqlite, semantic_memory si existe
 
 ### Estilo

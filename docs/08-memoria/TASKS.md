@@ -8,7 +8,7 @@
 
 ### Fase 2: Implementación
 
-- [ ] **TASK-02:** Puerto e implementación Mem0/Qdrant sin inferencia; sin `hiring_contact`.
+- [ ] **TASK-02:** Puerto e implementación Mem0/Qdrant sin inferencia; embeddings OpenAI `text-embedding-3-small`; sin `hiring_contact`.
   - **Agente:** `code-developer`
   - **Ronda:** 1
 - [ ] **TASK-03:** `purge_old_offers` y compose local de Qdrant.
