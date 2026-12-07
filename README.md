@@ -2,7 +2,7 @@
 
 Ayuda personal de búsqueda de empleo. Recoge ofertas de **LinkedIn** (AI job search), las puntúa con reglas fijas y deja una shortlist de hasta cinco al día. Paquete Python: `job_finder` (Python 3.13, gestionado con [uv](https://docs.astral.sh/uv/)).
 
-Constitución (objetivo, alcance, principios): [docs/CONSTITUTION.md](docs/CONSTITUTION.md).
+Constitución (objetivo, alcance, principios): [docs/CONSTITUTION.md](docs/CONSTITUTION.md). Mapa de capas: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Modelos de dominio con Pydantic (inmutables).
 
 Spec, plan y tasks van **por fase** en `docs/` (índice en `docs/README.md`). El ciclo (`docs/CICLO.md`) parte de esos tres ficheros: no los crea, no abre issues ni pull requests, y no usa git salvo que lo pidas.
 
