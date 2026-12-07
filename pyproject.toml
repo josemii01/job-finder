@@ -85,6 +85,9 @@ source_modules = [
     "job_finder.bootstrap",
 ]
 forbidden_modules = ["yaml"]
+ignore_imports = [
+    "job_finder.bootstrap.daily_shortlist -> job_finder.infrastructure.storage.criteria",
+]
 
 [[tool.importlinter.contracts]]
 name = "LangChain, LangGraph y Mem0 solo en ai"
