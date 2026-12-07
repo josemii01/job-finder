@@ -14,6 +14,16 @@ uv sync
 
 Copia `profile.example.md` a `profile.md` y `criteria.example.yaml` a `criteria.yaml`. Esos ficheros, `.env` y `data/` no se versionan. `.env.example` es la plantilla de variables.
 
+## Shortlist diaria (sin Chrome)
+
+Fase 04: el caso de uso `build_daily_shortlist` usa una fuente falsa en memoria (ofertas de ejemplo), no Playwright ni credenciales.
+
+```text
+uv run python -c "from job_finder.bootstrap.daily_shortlist import create_daily_shortlist_runner; s=create_daily_shortlist_runner()(); print(len(s.items), 'ofertas en shortlist')"
+```
+
+Crea `data/` si no existe; escribe `data/runs.jsonl` y actualiza `data/offer-state.sqlite`. Si existe `data/run-block`, la ejecución se detiene hasta que borres ese fichero.
+
 ## Verificación
 
 ```text
