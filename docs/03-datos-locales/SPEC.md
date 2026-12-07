@@ -1,6 +1,6 @@
 ## Spec
 
-> Estado: **Borrador** · Creada: 2026-12-06 · Aprobada: — · Fase: 03 Datos locales
+> Estado: **Implementada** · Creada: 2026-12-06 · Aprobada: 2026-12-07 · Fase: 03 Datos locales
 
 ### Metadata
 
@@ -9,17 +9,17 @@
 
 ### Requerimientos funcionales
 
-- [ ] **RF-01:** Se carga `criteria.yaml` a `Criteria`. Falta `preferences.desired_seniority` o rúbrica inválida: error que nombra el campo.
-- [ ] **RF-02:** Se carga `profile.md` en UTF-8. Ausente, ilegible o vacío: error con la ruta.
-- [ ] **RF-03:** Estado de ofertas en sqlite local: id, visto / rechazado / aplicado, fecha UTC. Sin descripciones.
-- [ ] **RF-04:** Log de ejecuciones en `data/runs.jsonl` (una línea JSON por pasada, sin secretos ni cookies).
-- [ ] **RF-05:** Bloqueo en `data/run-block`. Mientras exista, ninguna ejecución arranca. Solo se quita a mano.
+- [x] **RF-01:** Se carga `criteria.yaml` a `Criteria`. Falta `preferences.desired_seniority` o rúbrica inválida: error que nombra el campo.
+- [x] **RF-02:** Se carga `profile.md` en UTF-8. Ausente, ilegible o vacío: error con la ruta.
+- [x] **RF-03:** Estado de ofertas en sqlite local: id, visto / rechazado / aplicado, fecha UTC. Sin descripciones.
+- [x] **RF-04:** Log de ejecuciones en `data/runs.jsonl` (una línea JSON por pasada, sin secretos ni cookies).
+- [x] **RF-05:** Bloqueo en `data/run-block`. Mientras exista, ninguna ejecución arranca. Solo se quita a mano.
 
 ### Requerimientos no funcionales (límites)
 
-- [ ] **RNF-01:** YAML solo en `storage/`.
-- [ ] **RNF-02:** `data/` ignorado por git.
-- [ ] **RNF-03:** Sin Chrome ni shortlist completa en esta fase.
+- [x] **RNF-01:** YAML solo en `storage/`.
+- [x] **RNF-02:** `data/` ignorado por git.
+- [x] **RNF-03:** Sin Chrome ni shortlist completa en esta fase.
 
 ### Criterios de aceptación
 
@@ -40,8 +40,8 @@
 
 ### Casos de borde y errores
 
-- [ ] **CB-01:** `criteria.yaml` sin `accepted_languages`: no carga (campo obligatorio; sin valor por defecto).
-- [ ] **CB-02:** sqlite ausente: se crea al primer marcado.
+- [x] **CB-01:** `criteria.yaml` sin `accepted_languages`: no carga (campo obligatorio; sin valor por defecto).
+- [x] **CB-02:** sqlite ausente: se crea al primer marcado.
 
 ### Huecos
 

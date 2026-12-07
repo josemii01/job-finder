@@ -1,6 +1,6 @@
 ## Spec
 
-> Estado: **Borrador** · Creada: 2026-12-06 · Aprobada: — · Fase: 02 Dominio
+> Estado: **Implementada** · Creada: 2026-12-06 · Aprobada: 2026-12-07 · Fase: 02 Dominio
 
 ### Metadata
 
@@ -9,20 +9,20 @@
 
 ### Requerimientos funcionales
 
-- [ ] **RF-00:** Existe `docs/ARCHITECTURE.md` (plantilla `layered-architecture-guideline`): mapa de capas del esqueleto, sin `Por decidir` en las rutas. Se escribe **antes** del código de dominio.
-- [ ] **RF-01:** Modelos inmutables de criterio, oferta, subnotas y shortlist (`frozen=True`, sin campos extra).
-- [ ] **RF-02:** `exclude_offer` descarta por título, descripción, tecnologías, idiomas exigidos, seniority, empresas, sectores o tipo de contrato.
-- [ ] **RF-03:** Seis subnotas 0–100: stack, seniority, modalidad y ubicación, salario, confianza de empresa, tamaño. Total = suma ponderada. Los pesos suman 100.
-- [ ] **RF-04:** Shortlist: ofertas con total ≥ umbral, ordenadas de mayor a menor, como máximo cinco.
-- [ ] **RF-05:** Presupuesto de volumen: tope de búsquedas y de ofertas abiertas.
-- [ ] **RF-06:** Deduplicación por identificador de oferta.
-- [ ] **RF-07:** Si no hay salario publicado, ese criterio no penaliza cuando la regla lo dice.
+- [x] **RF-00:** Existe `docs/ARCHITECTURE.md` (plantilla `layered-architecture-guideline`): mapa de capas del esqueleto, sin `Por decidir` en las rutas. Se escribe **antes** del código de dominio.
+- [x] **RF-01:** Modelos inmutables de criterio, oferta, subnotas y shortlist (`frozen=True`, sin campos extra).
+- [x] **RF-02:** `exclude_offer` descarta por título, descripción, tecnologías, idiomas exigidos, seniority, empresas, sectores o tipo de contrato.
+- [x] **RF-03:** Seis subnotas 0–100: stack, seniority, modalidad y ubicación, salario, confianza de empresa, tamaño. Total = suma ponderada. Los pesos suman 100.
+- [x] **RF-04:** Shortlist: ofertas con total ≥ umbral, ordenadas de mayor a menor, como máximo cinco.
+- [x] **RF-05:** Presupuesto de volumen: tope de búsquedas y de ofertas abiertas.
+- [x] **RF-06:** Deduplicación por identificador de oferta.
+- [x] **RF-07:** Si no hay salario publicado, ese criterio no penaliza cuando la regla lo dice.
 
 ### Requerimientos no funcionales (límites)
 
-- [ ] **RNF-01:** Dominio sin I/O, sin Playwright, sin YAML, sin modelos de IA.
-- [ ] **RNF-02:** Puntuación determinista: misma oferta y mismos criterios → misma nota.
-- [ ] **RNF-03:** Sin navegador ni ficheros en esta fase.
+- [x] **RNF-01:** Dominio sin I/O, sin Playwright, sin YAML, sin modelos de IA.
+- [x] **RNF-02:** Puntuación determinista: misma oferta y mismos criterios → misma nota.
+- [x] **RNF-03:** Sin navegador ni ficheros en esta fase.
 
 ### Criterios de aceptación
 
@@ -48,9 +48,9 @@
 
 ### Casos de borde y errores
 
-- [ ] **CB-01:** Rúbrica que no suma 100: el modelo de criterios no carga.
-- [ ] **CB-02:** Ninguna oferta supera el umbral: shortlist vacía.
-- [ ] **CB-03:** Dos ofertas con el mismo id: una sola.
+- [x] **CB-01:** Rúbrica que no suma 100: el modelo de criterios no carga.
+- [x] **CB-02:** Ninguna oferta supera el umbral: shortlist vacía.
+- [x] **CB-03:** Dos ofertas con el mismo id: una sola.
 
 ### Huecos
 
