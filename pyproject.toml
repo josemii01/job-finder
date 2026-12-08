@@ -81,6 +81,7 @@ forbidden_modules = ["playwright"]
 ignore_imports = [
     "job_finder.bootstrap.linkedin_shortlist -> job_finder.infrastructure.browser.chrome_session",
     "job_finder.bootstrap.first_login -> job_finder.infrastructure.browser.chrome_session",
+    "job_finder.bootstrap.open_offer -> job_finder.infrastructure.browser.chrome_session",
 ]
 
 [[tool.importlinter.contracts]]

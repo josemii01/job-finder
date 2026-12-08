@@ -52,6 +52,8 @@ El paso 2 abre Chrome dedicado en **LinkedIn login**. Si imprime `session alread
 
 7. **Celda 5 (opcional):** `bootstrap.mark_offer(id, decisión)` con `rechazado`, `aplicado` o `pendiente` (guardar para mañana). Los ids salen en la shortlist (`item.id`). `pendiente` vuelve a abrirse en el **siguiente** listado; si listas otra vez el mismo día, pasa a `visto`.
 
+8. **Celda 6 (opcional):** `bootstrap.export_daily_shortlist(shortlist_view)` → `data/shortlist-YYYY-MM-DD.md`; `bootstrap.open_offer(item.url)` navega en Chrome dedicado (no candidata). Mantén Chrome abierto.
+
 Opcional (terminal): `uv run python -m job_finder.infrastructure.browser.open_chrome` si prefieres tener Chrome abierto antes de listar.
 
 Si ves mensaje de `run-block`, LinkedIn detectó riesgo: revisa la página en Chrome y borra `data/run-block` cuando puedas continuar.
