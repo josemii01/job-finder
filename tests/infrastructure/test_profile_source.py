@@ -12,7 +12,7 @@ def test_valid_example_profile_loads(tmp_path: Path) -> None:
     path = tmp_path / "profile.md"
     path.write_text(example, encoding="utf-8")
     text = FileProfileSource(path).load()
-    assert "Ada Ejemplo" in text
+    assert "Ada Martín" in text
 
 
 def test_missing_profile_includes_path(tmp_path: Path) -> None:

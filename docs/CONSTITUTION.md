@@ -12,7 +12,7 @@ Ayuda de búsqueda de empleo para **una sola persona**, en su ordenador. Recoge 
 - Trabajo por **fases** en `docs/`: cada una con `SPEC.md`, `PLAN.md` y `TASKS.md`.
 - Ciclo de implementación en `docs/CICLO.md` (sin issues ni pull requests para el trabajo diario).
 - Chrome dedicado para ver ofertas; login y sesión **a mano** la primera vez.
-- Única fuente de ofertas reales: **LinkedIn**, en la UI de **AI job search** (`/jobs/search-results/`), no la búsqueda clásica. Detalle en las fases 05–06.
+- Única fuente de ofertas reales: **LinkedIn**, en la UI de **AI job search** (`/jobs/search-results/`), no la búsqueda clásica. Detalle en las fases 05, 05b y 06.
 - El `OfferSource` falso de la fase 04 es solo para desarrollar y testear, no un segundo portal.
 - Parsers y reglas propias; inspiración en proyectos públicos solo con **reescritura**, sin copiar código con licencia incompatible (véase principios).
 
@@ -26,7 +26,7 @@ Ayuda de búsqueda de empleo para **una sola persona**, en su ordenador. Recoge 
 
 ## Principios
 
-1. **Una persona, una máquina.** Los datos y el perfil son del titular del repo.
+1. **Una persona, una máquina.** Los datos y el perfil son del titular del repo. Inventario y tratamiento: [DATOS.md](DATOS.md).
 2. **El humano candidata.** El software informa y ordena; no aplica ni escribe en nombre del usuario.
 3. **Documentación por fase.** La spec, el plan y las tasks ya viven en `docs/<fase>/`; el ciclo **no** las crea al arrancar.
 4. **Git a petición.** Commits y push solo cuando la persona lo pide. Flujo: rama `phase/NN-nombre` → `staging`; `main` solo si pide fusionar `staging` → `main` (detalle en `docs/CICLO.md`).

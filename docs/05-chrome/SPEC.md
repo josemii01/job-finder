@@ -1,6 +1,6 @@
 ## Spec
 
-> Estado: **Borrador** · Creada: 2026-12-06 · Aprobada: — · Fase: 05 Chrome y parsers
+> Estado: **Implementada** · Creada: 2026-12-06 · Aprobada: 2026-12-07 · Fase: 05 Chrome y parsers
 
 Observación de UI (diciembre 2026, cuenta logueada, Chrome por CDP): LinkedIn usa **AI job search**. Las fixtures y extractores de esta fase modelan esa UI, no `/jobs/search/` clásico.
 
@@ -11,22 +11,22 @@ Observación de UI (diciembre 2026, cuenta logueada, Chrome por CDP): LinkedIn u
 
 ### Requerimientos funcionales
 
-- [ ] **RF-01:** Un script abre Chrome con perfil dedicado, `about:blank` y `--remote-debugging-port` en `127.0.0.1`. Escribe el puerto en `data/chrome-port`. No cierra Chrome.
-- [ ] **RF-02:** `ChromeSession.connect()` lee ese puerto y conecta por CDP. No arranca Chrome. `close()` suelta Playwright y borra el fichero de puerto; no mata Chrome.
-- [ ] **RF-03:** El primer login es a mano. Sesión detectada por cookie `li_at`. El código no teclea credenciales.
-- [ ] **RF-04:** `extract_job_cards` y `extract_offer_detail` sacan id, título, empresa, ubicación, descripción y señales desde HTML. **No** por clases CSS (hashes que cambian). Anclas estables observadas:
-  - tarjetas: `div[role=button][componentkey^="job-card-component-ref-<id>"]`
+- [x] **RF-01:** Un script abre Chrome con perfil dedicado, `about:blank` y `--remote-debugging-port` en `127.0.0.1`. Escribe el puerto en `data/chrome-port`. No cierra Chrome.
+- [x] **RF-02:** `ChromeSession.connect()` lee ese puerto y conecta por CDP. No arranca Chrome. `close()` solo suelta Playwright; **no** borra `data/chrome-port` (fase 10: permite reconectar sin arrancar un segundo Chrome). No mata el proceso de Chrome.
+- [x] **RF-03:** El primer login es a mano. Sesión detectada por cookie `li_at`. El código no teclea credenciales.
+- [x] **RF-04:** `extract_job_cards` y `extract_offer_detail` sacan id, título, empresa, ubicación, descripción y señales desde HTML. **No** por clases CSS (hashes que cambian). Anclas estables observadas:
+  - tarjetas: `componentkey^="job-card-component-ref-<id>"` (fase 10: no exige `role="button"` en el mismo nodo; ver DOM actual en ES)
   - descripción: `data-testid="expandable-text-box"`
   - ficha de empresa: `componentkey^="JobDetails_AboutTheCompany_"`
   - `aria-label` y `href` `/jobs/view/<id>`
-- [ ] **RF-05:** Un test de extractor **falla** si el fixture de lista con ofertas conocidas produce 0 tarjetas (cambio de DOM, no lista vacía a propósito).
+- [x] **RF-05:** Un test de extractor **falla** si el fixture de lista con ofertas conocidas produce 0 tarjetas (cambio de DOM, no lista vacía a propósito).
 
 ### Requerimientos no funcionales (límites)
 
-- [ ] **RNF-01:** Playwright solo en `browser/`. Los extractores de dominio reciben HTML (str).
-- [ ] **RNF-02:** Perfil de Chrome y `data/` fuera de git.
-- [ ] **RNF-03:** Sin recolección real de búsquedas en esta fase.
-- [ ] **RNF-04:** Fixtures de lista y detalle al estilo AI job search. No incluir `input[aria-label='Search by title, skill, or company']` como ancla.
+- [x] **RNF-01:** Playwright solo en `browser/`. Los extractores de dominio reciben HTML (str).
+- [x] **RNF-02:** Perfil de Chrome y `data/` fuera de git.
+- [x] **RNF-03:** Sin recolección real de búsquedas en esta fase.
+- [x] **RNF-04:** Fixtures de lista y detalle al estilo AI job search. No incluir `input[aria-label='Search by title, skill, or company']` como ancla.
 
 ### Criterios de aceptación
 
@@ -47,9 +47,9 @@ Observación de UI (diciembre 2026, cuenta logueada, Chrome por CDP): LinkedIn u
 
 ### Casos de borde y errores
 
-- [ ] **CB-01:** Puerto caído o Chrome no arrancó: el script falla y no deja `chrome-port`.
-- [ ] **CB-02:** Sin `li_at`: error que pide primer login, no un crash opaco.
-- [ ] **CB-03:** HTML sin tarjetas (fixture vacío a propósito): lista vacía, sin excepción.
+- [x] **CB-01:** Puerto caído o Chrome no arrancó: el script falla y no deja `chrome-port`.
+- [x] **CB-02:** Sin `li_at`: error que pide primer login, no un crash opaco.
+- [x] **CB-03:** HTML sin tarjetas (fixture vacío a propósito): lista vacía, sin excepción.
 
 ### Huecos
 

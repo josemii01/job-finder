@@ -33,6 +33,17 @@ def test_stack_formula_examples() -> None:
     extra = make_offer(technologies=("python", "sql", "rust"))
     assert score_offer(extra, half).stack == 100
 
+    title_only = make_criteria(
+        preferences=make_preferences(required_technologies=("python",)),
+    )
+    assert (
+        score_offer(
+            make_offer(title="Python Developer", technologies=()),
+            title_only,
+        ).stack
+        == 100
+    )
+
 
 def test_seniority_band_distance() -> None:
     criteria = make_criteria(preferences=make_preferences(desired_seniority="mid"))

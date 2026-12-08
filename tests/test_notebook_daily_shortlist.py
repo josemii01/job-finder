@@ -1,0 +1,30 @@
+import json
+
+from job_finder.shared.project_paths import PROJECT_ROOT
+
+NOTEBOOK = PROJECT_ROOT / "notebooks" / "daily_shortlist.ipynb"
+FORBIDDEN = (
+    "job_finder.domain",
+    "job_finder.infrastructure",
+    "playwright",
+    "job_finder.bootstrap.list_daily_shortlist",
+    "job_finder.bootstrap.first_login",
+)
+
+
+def test_notebook_has_four_code_cells_without_outputs() -> None:
+    data = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
+    code_cells = [c for c in data["cells"] if c["cell_type"] == "code"]
+    assert len(code_cells) == 4
+    all_source = ""
+    for cell in code_cells:
+        assert cell.get("outputs") == []
+        source = "".join(cell.get("source", []))
+        all_source += source
+        for token in FORBIDDEN:
+            assert token not in source
+    assert "from job_finder import bootstrap" in all_source
+    assert "bootstrap.check_local_files" in all_source
+    assert "bootstrap.first_login" in all_source
+    assert "bootstrap.list_daily_shortlist" in all_source
+    assert "bootstrap.DailyShortlistError" in all_source

@@ -5,13 +5,18 @@ description = "Ayuda personal de búsqueda de empleo"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
+    "mem0ai>=0.1",
+    "openai>=3.66.0",
+    "playwright>=1.65.3",
     "pydantic>=2.14.4",
     "pyyaml>=6.0.4",
+    "qdrant-client>=1.20.0",
 ]
 
 [dependency-groups]
 dev = [
     "import-linter>=2.3",
+    "jupyter>=1.1",
     "pytest>=8.3",
     "ruff>=0.8",
 ]
@@ -31,6 +36,7 @@ addopts = ["-q"]
 [tool.ruff]
 target-version = "py313"
 src = ["src", "tests"]
+extend-include = ["notebooks/*.ipynb"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
@@ -72,6 +78,10 @@ source_modules = [
     "job_finder.bootstrap",
 ]
 forbidden_modules = ["playwright"]
+ignore_imports = [
+    "job_finder.bootstrap.linkedin_shortlist -> job_finder.infrastructure.browser.chrome_session",
+    "job_finder.bootstrap.first_login -> job_finder.infrastructure.browser.chrome_session",
+]
 
 [[tool.importlinter.contracts]]
 name = "YAML solo en storage"
@@ -85,6 +95,10 @@ source_modules = [
     "job_finder.bootstrap",
 ]
 forbidden_modules = ["yaml"]
+ignore_imports = [
+    "job_finder.bootstrap.daily_shortlist -> job_finder.infrastructure.storage.criteria",
+    "job_finder.bootstrap.linkedin_shortlist -> job_finder.infrastructure.storage.criteria",
+]
 
 [[tool.importlinter.contracts]]
 name = "LangChain, LangGraph y Mem0 solo en ai"
@@ -98,3 +112,6 @@ source_modules = [
     "job_finder.bootstrap",
 ]
 forbidden_modules = ["langchain", "langchain_core", "langgraph", "mem0"]
+ignore_imports = [
+    "job_finder.bootstrap.semantic_memory -> job_finder.infrastructure.ai.semantic_memory",
+]

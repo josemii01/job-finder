@@ -10,7 +10,7 @@
 
 ### Diseño técnico
 
-`LinkedInJobSearch` recibe la página. UI: AI job search. `search_url` conoce `/jobs/search-results/`, `keywords` y `geoId`; no arma `/jobs/search/` ni `f_WT`. Tras cada carga y tras scroll: `detect_risk`. Presupuesto en dominio. Texto de consulta = rol/stack + modalidades aceptadas (`remote or hybrid`, etc.).
+`LinkedInJobSearch` recibe la página. UI: **AI job search** (no copiar la caja clásica ni `/jobs/search/` de job-helper). `build_search_steps` lee `Criteria.searches` de la fase 05b. `search_url` conoce `/jobs/search-results/`, `keywords` y `geoId` del mapa de **esta** spec; no arma `/jobs/search/` ni `f_WT`. Tras cada carga y tras scroll: `detect_risk`. Presupuesto: `limits` del YAML con techo `volume_budget`. Texto de consulta = roles + modalidades (`remote or hybrid`, etc.).
 
 ### Estrategia de testing
 
@@ -48,7 +48,7 @@ Ruff. URLs de frames de riesgo no se loguean.
 
 ### Ronda 1
 
-Pasos de búsqueda (`search-results`, keywords, geoId, texto con modalidad), riesgo, presupuesto, freno.
+Pasos de búsqueda desde `criteria.searches` (`search-results`, keywords, geoId propio, texto con modalidad), riesgo, presupuesto + `limits`, freno.
 
 ### Ronda 2
 
