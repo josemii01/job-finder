@@ -5,7 +5,7 @@ from tests.domain.factories import make_criteria, make_offer
 
 
 def _scored(offer_id: str, total: int | None = None) -> ScoredOffer:
-    criteria = make_criteria(shortlist_threshold=70)
+    criteria = make_criteria(fit_threshold=70)
     offer = make_offer(id=offer_id)
     score = score_offer(offer, criteria)
     if total is None:

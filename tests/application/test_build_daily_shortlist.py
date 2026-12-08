@@ -112,7 +112,7 @@ def test_scenario_2_seen_offer_not_in_shortlist_on_second_run() -> None:
 
 def test_scenario_3_empty_shortlist_marks_evaluated_as_seen() -> None:
     offers = (make_offer(id="low-1"), make_offer(id="low-2"))
-    criteria = make_criteria(shortlist_threshold=100)
+    criteria = make_criteria(fit_threshold=100)
     execute, state, log = _runner(offers=offers, criteria=criteria)
     shortlist = execute()
 

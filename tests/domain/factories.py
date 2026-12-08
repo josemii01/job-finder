@@ -1,8 +1,10 @@
 from job_finder.domain.models import (
     Criteria,
     Exclusions,
+    Limits,
     Offer,
     Preferences,
+    SearchStep,
     Weights,
 )
 
@@ -18,6 +20,28 @@ def make_weights(**overrides: int) -> Weights:
     }
     data.update(overrides)
     return Weights(**data)
+
+
+def make_limits(**overrides: int) -> Limits:
+    data = {
+        "max_searches": 3,
+        "max_offers_opened": 30,
+        "max_profiles_visited": 3,
+        "fit_threshold": 70,
+    }
+    data.update(overrides)
+    return Limits(**data)
+
+
+def make_search_step(**overrides: object) -> SearchStep:
+    data: dict[str, object] = {
+        "roles": ("desarrollador backend",),
+        "locations": ("Madrid",),
+        "modality": ("remote",),
+        "posted_within": "f_TPR=r86400",
+    }
+    data.update(overrides)
+    return SearchStep(**data)  # type: ignore[arg-type]
 
 
 def make_preferences(**overrides: object) -> Preferences:
@@ -41,17 +65,28 @@ def make_criteria(
     exclusions: Exclusions | None = None,
     weights: Weights | None = None,
     preferences: Preferences | None = None,
+    limits: Limits | None = None,
+    searches: tuple[SearchStep, ...] | None = None,
     trusted_companies: tuple[str, ...] = (),
     untrusted_companies: tuple[str, ...] = (),
-    shortlist_threshold: int = 70,
+    fit_threshold: int | None = None,
 ) -> Criteria:
+    resolved_limits = limits or make_limits()
+    if fit_threshold is not None:
+        resolved_limits = make_limits(
+            max_searches=resolved_limits.max_searches,
+            max_offers_opened=resolved_limits.max_offers_opened,
+            max_profiles_visited=resolved_limits.max_profiles_visited,
+            fit_threshold=fit_threshold,
+        )
     return Criteria(
+        searches=searches or (make_search_step(),),
+        limits=resolved_limits,
         preferences=preferences or make_preferences(),
         weights=weights or make_weights(),
         exclusions=exclusions or Exclusions(),
         trusted_companies=trusted_companies,
         untrusted_companies=untrusted_companies,
-        shortlist_threshold=shortlist_threshold,
     )
 
 

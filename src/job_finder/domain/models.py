@@ -51,13 +51,28 @@ class Exclusions(DomainModel):
     contract_types: tuple[str, ...] = ()
 
 
+class SearchStep(DomainModel):
+    roles: tuple[str, ...]
+    locations: tuple[str, ...]
+    modality: tuple[str, ...]
+    posted_within: str
+
+
+class Limits(DomainModel):
+    max_searches: int
+    max_offers_opened: int
+    max_profiles_visited: int
+    fit_threshold: int
+
+
 class Criteria(DomainModel):
+    searches: tuple[SearchStep, ...]
+    limits: Limits
     preferences: Preferences
     weights: Weights
     exclusions: Exclusions = Exclusions()
     trusted_companies: tuple[str, ...] = ()
     untrusted_companies: tuple[str, ...] = ()
-    shortlist_threshold: int = 0
 
 
 class Offer(DomainModel):

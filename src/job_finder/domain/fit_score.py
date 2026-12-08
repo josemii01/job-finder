@@ -2,6 +2,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from job_finder.domain.modality import is_remote, location_matches, modality_accepted
 from job_finder.domain.models import Criteria, FitScore, Offer, Preferences, Weights
+from job_finder.domain.profile_terms import ProfileTerms
 from job_finder.domain.seniority import band_distance, seniority_band
 from job_finder.domain.text_match import in_list
 
@@ -10,8 +11,13 @@ def nearest_int(value: float) -> int:
     return int(Decimal(str(value)).to_integral_value(rounding=ROUND_HALF_UP))
 
 
-def score_offer(offer: Offer, criteria: Criteria) -> FitScore:
-    stack = _stack_score(offer, criteria.preferences)
+def score_offer(
+    offer: Offer,
+    criteria: Criteria,
+    *,
+    profile_terms: ProfileTerms | None = None,
+) -> FitScore:
+    stack = _stack_score(offer, criteria.preferences, profile_terms)
     seniority = _seniority_score(offer, criteria.preferences)
     modality_location = _modality_location_score(offer, criteria.preferences)
     salary = _salary_score(offer, criteria.preferences)
@@ -52,8 +58,16 @@ def _weighted_total(parts: FitScore, weights: Weights) -> int:
     return nearest_int(raw)
 
 
-def _stack_score(offer: Offer, preferences: Preferences) -> int:
-    required = preferences.required_technologies
+def _stack_score(
+    offer: Offer,
+    preferences: Preferences,
+    profile_terms: ProfileTerms | None,
+) -> int:
+    required: list[str] = list(preferences.required_technologies)
+    if profile_terms is not None:
+        for term in profile_terms.dominated:
+            if not any(in_list(term, (existing,)) for existing in required):
+                required.append(term)
     if not required:
         return 100
     matches = sum(1 for tech in required if in_list(tech, offer.technologies))

@@ -1,18 +1,68 @@
 # Criterios de ejemplo (ficticios). Copia a criteria.yaml; ese fichero no se versiona.
-# Formato vigente hasta la fase 05b. Esquema largo de referencia: criteria.ventura.example.yaml
-# (ver docs/05b-perfil-criterios/).
+# Esquema largo (fase 05b): searches, limits, rubric, rules y accepted_languages son obligatorios.
+
+searches:
+  -
+    roles: ["desarrollador backend"]
+    locations: ["Madrid"]
+    modality: remote
+    posted_within: "f_TPR=r86400"
+  -
+    roles: ["desarrollador backend"]
+    locations: ["Madrid"]
+    modality: [remote, hybrid]
+    posted_within: "f_TPR=r86400"
+
+limits:
+  max_searches: 3
+  max_offers_opened: 30
+  max_profiles_visited: 3
+  fit_threshold: 70
 
 preferences:
+  locations: ["Madrid"]
+  salary:
+    minimum: 36000
+    desired: 50000
+  modality: remote
   desired_seniority: mid
-  accepted_languages:
-    - es
-    - en
-  missing_salary_does_not_penalize: true
+  company_size:
+    - minimum: 11
+      maximum: 50
+    - minimum: 51
+      maximum: 200
+  company_trust_signals:
+    - verified_page
+    - employee_count
+    - company_age
+    - recruitment_agency_or_consultancy
+    - repost
 
-weights:
-  stack: 30
-  seniority: 20
-  modality_location: 20
-  salary: 10
-  company_confidence: 10
-  size: 10
+exclusions:
+  title_words: ["prácticas"]
+  description_words: ["sin remunerar"]
+  technologies: ["cobol"]
+  required_languages: []
+  seniority: ["director"]
+  companies: ["Ejemplo Selección S.A."]
+  sectors: ["juego de azar"]
+  contract_types: ["autónomo"]
+
+rubric:
+  stack_fit: 30
+  seniority: 15
+  modality_and_location: 15
+  salary: 15
+  company_trust: 15
+  company_size: 10
+
+rules:
+  missing_salary_does_not_penalize: true
+  company_trust_signals:
+    - verified_page
+    - employee_count
+    - company_age
+    - recruitment_agency_or_consultancy
+    - repost
+
+accepted_languages: ["español", "inglés"]

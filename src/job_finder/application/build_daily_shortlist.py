@@ -11,6 +11,7 @@ from job_finder.domain.deduplication import unique_offers
 from job_finder.domain.exclusion import exclude_offer
 from job_finder.domain.fit_score import score_offer
 from job_finder.domain.models import ScoredOffer, Shortlist
+from job_finder.domain.profile_terms import extract_profile_terms
 from job_finder.domain.shortlist import build_shortlist
 from job_finder.shared.errors import validation_error
 
@@ -35,7 +36,8 @@ def build_daily_shortlist(
                 field="run-block",
             )
         criteria = criteria_source.load()
-        profile_source.load()
+        profile_text = profile_source.load()
+        profile_terms = extract_profile_terms(profile_text)
         collected = unique_offers(offer_source.collect())
         instant = clock()
 
@@ -45,12 +47,12 @@ def build_daily_shortlist(
                 continue
             if exclude_offer(offer, criteria):
                 continue
-            fit = score_offer(offer, criteria)
+            fit = score_offer(offer, criteria, profile_terms=profile_terms)
             scored.append(ScoredOffer(offer=offer, score=fit))
 
         shortlist = build_shortlist(
             tuple(scored),
-            threshold=criteria.shortlist_threshold,
+            threshold=criteria.limits.fit_threshold,
         )
 
         for offer in collected:
