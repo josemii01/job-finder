@@ -7,6 +7,7 @@ from job_finder.application.offer_state_store import OfferStateStore, OfferStatu
 from job_finder.application.profile_source import ProfileSource
 from job_finder.application.run_blocker import RunBlocker
 from job_finder.application.run_log_writer import RunLogWriter
+from job_finder.application.semantic_memory import SemanticMemory
 from job_finder.domain.deduplication import unique_offers
 from job_finder.domain.exclusion import exclude_offer
 from job_finder.domain.fit_score import score_offer
@@ -24,6 +25,7 @@ def build_daily_shortlist(
     state_store: OfferStateStore,
     run_blocker: RunBlocker,
     run_log_writer: RunLogWriter,
+    semantic_memory: SemanticMemory | None = None,
     now: Callable[[], datetime] | None = None,
 ) -> Callable[[], Shortlist]:
     clock = now or (lambda: datetime.now(UTC))
@@ -67,6 +69,38 @@ def build_daily_shortlist(
                 "shortlist_count": len(shortlist.items),
             }
         )
+        if semantic_memory is not None:
+            _persist_semantic_memory(
+                semantic_memory,
+                profile_text=profile_text,
+                scored=scored,
+                instant=instant,
+            )
         return shortlist
 
     return execute
+
+
+def _persist_semantic_memory(
+    memory: SemanticMemory,
+    *,
+    profile_text: str,
+    scored: list[ScoredOffer],
+    instant: datetime,
+) -> None:
+    from job_finder.shared.errors import DomainError
+
+    try:
+        memory.save_profile(profile_text)
+        for item in scored:
+            offer = item.offer
+            memory.save_evaluated_offer(
+                offer_id=offer.id,
+                title=offer.title,
+                description=offer.description,
+                saved_at=instant,
+                company=offer.company,
+                total=item.score.total,
+            )
+    except DomainError:
+        pass

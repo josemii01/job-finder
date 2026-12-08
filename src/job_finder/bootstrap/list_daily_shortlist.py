@@ -88,9 +88,16 @@ def _run_in_thread(root: Path) -> Shortlist:
 
 
 def _run_shortlist(root: Path) -> Shortlist:
+    from job_finder.bootstrap.ai_settings import load_ai_settings_from_environ
     from job_finder.bootstrap.linkedin_shortlist import create_linkedin_shortlist_runner
+    from job_finder.bootstrap.semantic_memory import try_create_semantic_memory
 
-    execute = create_linkedin_shortlist_runner(root)
+    memory = None
+    settings = load_ai_settings_from_environ()
+    if settings is not None:
+        memory = try_create_semantic_memory(settings)
+
+    execute = create_linkedin_shortlist_runner(root, semantic_memory=memory)
     return execute()
 
 

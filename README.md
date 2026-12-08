@@ -86,6 +86,32 @@ Orden de celdas:
 
 Errores de negocio muestran un mensaje claro; errores técnicos un texto genérico sin trazas ni secretos. El notebook versionado no incluye salidas de ejecución.
 
+## Memoria semántica (fase 08, opcional)
+
+Sin `OPENAI_API_KEY` la shortlist del notebook **no cambia**: no hace falta Qdrant ni Mem0 para el flujo diario.
+
+Si quieres memoria local (vectores de `profile.md` y de cada oferta **evaluada** en la pasada, con título y descripción embebidos):
+
+1. En terminal, levanta Qdrant (fuera del notebook):
+
+```text
+docker compose -f deploy/qdrant/docker-compose.yml up -d
+```
+
+Los datos viven en `data/qdrant-storage/` (ya ignorado por git vía `data/`).
+
+2. Copia `.env.example` a `.env` y define `OPENAI_API_KEY`. Opcional: `QDRANT_URL`, `QDRANT_COLLECTION`.
+
+3. Tras `bootstrap.list_daily_shortlist()`, si la clave y Qdrant responden, se guardan el perfil y las ofertas evaluadas (**no** el YAML de criterios, ni contactos de contratación; empresa y total van solo en metadatos).
+
+4. Conservación: cada oferta lleva `saved_at`. Pasados **30 días**, bórralas a mano:
+
+```text
+uv run python -c "from job_finder import bootstrap; print(bootstrap.purge_old_offers(), 'ofertas borradas')"
+```
+
+El perfil no se toca en el purge. Errores de API no muestran la clave en el mensaje.
+
 ## Verificación
 
 ```text
