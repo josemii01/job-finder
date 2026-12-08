@@ -49,7 +49,7 @@ def test_valid_example_template_loads(tmp_path: Path) -> None:
     assert criteria.weights.stack == 30
     assert criteria.limits.fit_threshold == 70
     assert len(criteria.searches) == 2
-    assert criteria.searches[0].locations == ("Madrid",)
+    assert criteria.searches[0].locations == ("España",)
 
 
 def test_short_phase_three_yaml_rejected(tmp_path: Path) -> None:

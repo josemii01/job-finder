@@ -73,6 +73,9 @@ source_modules = [
     "job_finder.bootstrap",
 ]
 forbidden_modules = ["playwright"]
+ignore_imports = [
+    "job_finder.bootstrap.linkedin_shortlist -> job_finder.infrastructure.browser.chrome_session",
+]
 
 [[tool.importlinter.contracts]]
 name = "YAML solo en storage"
@@ -88,6 +91,7 @@ source_modules = [
 forbidden_modules = ["yaml"]
 ignore_imports = [
     "job_finder.bootstrap.daily_shortlist -> job_finder.infrastructure.storage.criteria",
+    "job_finder.bootstrap.linkedin_shortlist -> job_finder.infrastructure.storage.criteria",
 ]
 
 [[tool.importlinter.contracts]]

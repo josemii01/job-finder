@@ -49,6 +49,23 @@ Desde Python, `ChromeSession.connect()` lee ese puerto y se enlaza por CDP. `clo
 
 Si Chrome no arranca, no quedará `data/chrome-port`. Puedes fijar la ruta del ejecutable con la variable de entorno `CHROME_EXECUTABLE`.
 
+## Recolección LinkedIn (fase 06)
+
+Requisitos: Chrome abierto (`open_chrome`), sesión con `li_at`, `criteria.yaml` con `searches` y ubicaciones del **mapa geoId** (Unión Europea, España, Polonia — no Madrid/Barcelona en la UI actual). Sin `f_WT`; remoto/híbrido va en el texto de la caja **AI job search** (`Describe the job you want`). Resultados en `/jobs/search-results/` con `keywords` y `geoId` en la URL.
+
+- Límites: `limits.max_searches` / `limits.max_offers_opened` del YAML, con techo 3 búsquedas y 30 fichas abiertas.
+- Clics permitidos: enviar búsqueda (Enter) y abrir fichas de oferta. Sin perfiles, Easy Apply ni login automático.
+- Si hay captcha, sesión cerrada o actividad inusual: se crea `data/run-block` y **Chrome queda abierto** en esa página; borra `run-block` a mano cuando puedas continuar.
+- Si **todas** las búsquedas devuelven 0 tarjetas, la pasada falla (posible cambio de UI), no una shortlist vacía “normal”.
+
+Shortlist con recolector real (tras Chrome y criterios listos):
+
+```text
+uv run python -c "from job_finder.bootstrap.linkedin_shortlist import create_linkedin_shortlist_runner; s=create_linkedin_shortlist_runner()(); print(len(s.items), 'ofertas en shortlist')"
+```
+
+La variante de fase 04 con `create_daily_shortlist_runner` sigue usando ofertas de ejemplo en memoria.
+
 ## Verificación
 
 ```text

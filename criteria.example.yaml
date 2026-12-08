@@ -4,12 +4,12 @@
 searches:
   -
     roles: ["desarrollador backend"]
-    locations: ["Madrid"]
+    locations: ["España"]
     modality: remote
     posted_within: "f_TPR=r86400"
   -
     roles: ["desarrollador backend"]
-    locations: ["Madrid"]
+    locations: ["España"]
     modality: [remote, hybrid]
     posted_within: "f_TPR=r86400"
 
@@ -20,7 +20,7 @@ limits:
   fit_threshold: 70
 
 preferences:
-  locations: ["Madrid"]
+  locations: ["España"]
   salary:
     minimum: 36000
     desired: 50000
