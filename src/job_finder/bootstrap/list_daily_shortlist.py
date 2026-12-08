@@ -11,6 +11,7 @@ from job_finder.shared.errors import DomainError
 from job_finder.shared.project_paths import PROJECT_ROOT
 
 TECHNICAL_ERROR_MESSAGE = "A technical error occurred. Check logs locally."
+LINKEDIN_JOB_VIEW_URL = "https://www.linkedin.com/jobs/view/{offer_id}"
 
 
 class DailyShortlistError(Exception):
@@ -21,6 +22,8 @@ class DailyShortlistError(Exception):
 
 @dataclass(frozen=True)
 class ShortlistItemView:
+    id: str
+    url: str
     title: str
     company: str
     location: str
@@ -33,6 +36,7 @@ class ShortlistItemView:
 class DailyShortlistView:
     items: tuple[ShortlistItemView, ...]
     message: str
+    summary: str
 
 
 def check_local_files(project_root: Path | None = None) -> None:
@@ -154,8 +158,11 @@ def _to_view(shortlist: Shortlist, project_root: Path) -> DailyShortlistView:
     items: list[ShortlistItemView] = []
     for scored in shortlist.items:
         score = scored.score
+        offer_id = scored.offer.id
         items.append(
             ShortlistItemView(
+                id=offer_id,
+                url=LINKEDIN_JOB_VIEW_URL.format(offer_id=offer_id),
                 title=scored.offer.title,
                 company=scored.offer.company,
                 location=scored.offer.location,
@@ -172,7 +179,32 @@ def _to_view(shortlist: Shortlist, project_root: Path) -> DailyShortlistView:
             )
         )
     message = "" if items else _empty_shortlist_message(project_root)
-    return DailyShortlistView(items=tuple(items), message=message)
+    summary = _format_run_summary(
+        _last_run_log_line(project_root),
+        shortlist_count=len(items),
+    )
+    return DailyShortlistView(items=tuple(items), message=message, summary=summary)
+
+
+def _format_run_summary(
+    run_line: dict[str, object] | None,
+    *,
+    shortlist_count: int,
+) -> str:
+    if run_line is None:
+        return (
+            f"Pasada: 0 abiertas, 0 ya vistas, 0 excluidas, 0 bajo umbral, "
+            f"{shortlist_count} en shortlist."
+        )
+    collected = int(run_line.get("offers_collected", 0))
+    skipped = int(run_line.get("skipped_already_seen", 0))
+    excluded = int(run_line.get("excluded", 0))
+    below = int(run_line.get("below_threshold", 0))
+    in_shortlist = int(run_line.get("shortlist_count", shortlist_count))
+    return (
+        f"Pasada: {collected} abiertas, {skipped} ya vistas, {excluded} excluidas, "
+        f"{below} bajo umbral, {in_shortlist} en shortlist."
+    )
 
 
 def _empty_shortlist_message(project_root: Path) -> str:

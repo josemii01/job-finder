@@ -48,7 +48,9 @@ El paso 2 abre Chrome dedicado en **LinkedIn login**. Si imprime `session alread
 
 5. **Celda 3 (listar):** `bootstrap.list_daily_shortlist()`. Abre Chrome dedicado si no hay uno listo; **no cierres** la ventana hasta que termine la celda.
 
-6. **Celda 4:** muestra el resultado.
+6. **Celda 4:** muestra el resumen de la pasada y el resultado (o mensaje si está vacía).
+
+7. **Celda 5 (opcional):** `bootstrap.mark_offer(id, decisión)` con `rechazado`, `aplicado` o `pendiente` (guardar para mañana). Los ids salen en la shortlist (`item.id`). `pendiente` vuelve a abrirse en el **siguiente** listado; si listas otra vez el mismo día, pasa a `visto`.
 
 Opcional (terminal): `uv run python -m job_finder.infrastructure.browser.open_chrome` si prefieres tener Chrome abierto antes de listar.
 

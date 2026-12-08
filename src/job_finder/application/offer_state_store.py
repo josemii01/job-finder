@@ -7,6 +7,7 @@ class OfferStatus(StrEnum):
     SEEN = "visto"
     REJECTED = "rechazado"
     APPLIED = "aplicado"
+    DEFERRED = "pendiente"
 
 
 class OfferStateStore(Protocol):

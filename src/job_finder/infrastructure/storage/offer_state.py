@@ -37,7 +37,8 @@ class SqliteOfferStateStore:
             conn.commit()
 
     def is_new(self, offer_id: str) -> bool:
-        return self.get_status(offer_id) is None
+        status = self.get_status(offer_id)
+        return status is None or status is OfferStatus.DEFERRED
 
     def get_status(self, offer_id: str) -> OfferStatus | None:
         if not self._path.exists():

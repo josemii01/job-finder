@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-from job_finder.application.offer_state_store import OfferStateStore, OfferStatus
+from job_finder.application.offer_state_store import OfferStateStore
 from job_finder.application.run_brake import RunBrake
 from job_finder.domain.job_card import JobCard, extract_job_cards
 from job_finder.domain.models import Criteria, Offer
@@ -52,8 +52,10 @@ class LinkedInJobSearch:
         limits = criteria.limits
         self._max_searches = effective_search_cap(limits)
         self._max_offers = effective_open_cap(limits)
+        self.skipped_already_seen = 0
 
     def collect(self) -> tuple[Offer, ...]:
+        self.skipped_already_seen = 0
         if not self._plans:
             raise validation_error(
                 code="collect.no_searches",
@@ -99,9 +101,7 @@ class LinkedInJobSearch:
             if not can_open_offer(budget, max_offers_opened=self._max_offers):
                 break
             if not self._state_store.is_new(card.id):
-                continue
-            status = self._state_store.get_status(card.id)
-            if status in (OfferStatus.REJECTED, OfferStatus.APPLIED):
+                self.skipped_already_seen += 1
                 continue
             offer = self._open_card(card)
             if offer is None:
