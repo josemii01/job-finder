@@ -12,10 +12,7 @@ def test_example_templates_are_fictional() -> None:
     criteria = (PROJECT_ROOT / "criteria.example.yaml").read_text(encoding="utf-8")
     assert "Ada Martín" in profile
     assert "Dominado" in profile
+    assert "searches:" in criteria
+    assert "fit_threshold:" in criteria
     assert "desired_seniority" in criteria
     assert "accepted_languages" in criteria
-    ventura = (PROJECT_ROOT / "criteria.ventura.example.yaml").read_text(
-        encoding="utf-8"
-    )
-    assert "searches:" in ventura
-    assert "fit_threshold:" in ventura

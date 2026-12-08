@@ -1,6 +1,6 @@
 ## Spec
 
-> Estado: **Borrador** · Creada: 2026-12-07 · Aprobada: — · Fase: 05b Perfil y criterios (entre Chrome y recolección)
+> Estado: **Implementada** · Creada: 2026-12-07 · Aprobada: 2026-12-08 · Fase: 05b Perfil y criterios (entre Chrome y recolección)
 
 Referencia de producto: [venturars/job-helper](https://github.com/venturars/job-helper) (formato de `profile.example.md`, `criteria.example.yaml`, idea de `profile_terms` y política de sesión). **Reescritura:** no importar ni copiar `src/job_helper`.
 
@@ -13,21 +13,21 @@ Va **después** de la fase 05 (Chrome y parsers) y **antes** de la 06 (recolecci
 
 ### Requerimientos funcionales
 
-- [ ] **RF-01:** `profile.example.md` sigue la estructura de job-helper: resumen, experiencia, stack con secciones **Dominado** y **En aprendizaje**, idiomas, qué busco / qué no quiero, ejemplos ideal y descarte. Persona ficticia (Ada Martín).
-- [ ] **RF-02:** `domain/profile_terms.py` extrae términos de **Dominado** y **En aprendizaje** del markdown (regla propia equivalente: encabezados, separadores coma / «y»). Código nuevo en `job_finder`.
-- [ ] **RF-03:** `criteria.example.yaml` pasa al esquema de referencia: `searches`, `limits`, `preferences`, `exclusions`, `rubric`, `rules`, `accepted_languages`. Sustituye la plantilla corta; `criteria.ventura.example.yaml` puede desaparecer o quedar como alias de la oficial.
-- [ ] **RF-04:** El loader YAML carga ese esquema a un modelo `Criteria` único que alimenta shortlist (umbral desde `limits.fit_threshold`), exclusiones, rúbrica y el bloque `searches` / `limits` para la fase 06.
-- [ ] **RF-05:** Mapeo explícito `rubric` → pesos de dominio (stack, seniority, modality_location, salary, company_confidence, size) sumando 100; `preferences` y `rules` alimentan `Preferences` y flags existentes.
-- [ ] **RF-06:** La puntuación de stack puede usar `ProfileTerms.dominated` además de tecnologías del YAML (documentado en el plan).
-- [ ] **RF-07:** README: copiar plantillas, diferencia entre perfil narrativo y criterios operativos; no copiar rutas `.job-helper/` ni Chrome de Ventura (`data/chrome-profile` se mantiene).
-- [ ] **RF-08:** `domain/session_policy.py`: regla pura. Con indicador de automatización (`webdriver`) → no aceptar sesión. Sin `li_at` → primer login. Con `li_at` y sin automatización → aceptada. `ChromeSession` usa esa regla; no teclea credenciales.
+- [x] **RF-01:** `profile.example.md` sigue la estructura de job-helper: resumen, experiencia, stack con secciones **Dominado** y **En aprendizaje**, idiomas, qué busco / qué no quiero, ejemplos ideal y descarte. Persona ficticia (Ada Martín).
+- [x] **RF-02:** `domain/profile_terms.py` extrae términos de **Dominado** y **En aprendizaje** del markdown (regla propia equivalente: encabezados, separadores coma / «y»). Código nuevo en `job_finder`.
+- [x] **RF-03:** `criteria.example.yaml` pasa al esquema de referencia: `searches`, `limits`, `preferences`, `exclusions`, `rubric`, `rules`, `accepted_languages`. Sustituye la plantilla corta; `criteria.ventura.example.yaml` puede desaparecer o quedar como alias de la oficial.
+- [x] **RF-04:** El loader YAML carga ese esquema a un modelo `Criteria` único que alimenta shortlist (umbral desde `limits.fit_threshold`), exclusiones, rúbrica y el bloque `searches` / `limits` para la fase 06.
+- [x] **RF-05:** Mapeo explícito `rubric` → pesos de dominio (stack, seniority, modality_location, salary, company_confidence, size) sumando 100; `preferences` y `rules` alimentan `Preferences` y flags existentes.
+- [x] **RF-06:** La puntuación de stack puede usar `ProfileTerms.dominated` además de tecnologías del YAML (documentado en el plan).
+- [x] **RF-07:** README: copiar plantillas, diferencia entre perfil narrativo y criterios operativos; no copiar rutas `.job-helper/` ni Chrome de Ventura (`data/chrome-profile` se mantiene).
+- [x] **RF-08:** `domain/session_policy.py`: regla pura. Con indicador de automatización (`webdriver`) → no aceptar sesión. Sin `li_at` → primer login. Con `li_at` y sin automatización → aceptada. `ChromeSession` usa esa regla; no teclea credenciales.
 
 ### Requerimientos no funcionales (límites)
 
-- [ ] **RNF-01:** YAML solo en `storage/`.
-- [ ] **RNF-02:** Migración documentada desde el YAML corto de la fase 03; tests con el nuevo `criteria.example.yaml`.
-- [ ] **RNF-03:** No copiar Mem0, OpenCode ni rutas `.job-helper/`. Perfil de Chrome en `data/`.
-- [ ] **RNF-04:** No implementar recolección ni UI de LinkedIn (fase 06). No copiar `/jobs/search/` clásico.
+- [x] **RNF-01:** YAML solo en `storage/`.
+- [x] **RNF-02:** Migración documentada desde el YAML corto de la fase 03; tests con el nuevo `criteria.example.yaml`.
+- [x] **RNF-03:** No copiar Mem0, OpenCode ni rutas `.job-helper/`. Perfil de Chrome en `data/`.
+- [x] **RNF-04:** No implementar recolección ni UI de LinkedIn (fase 06). No copiar `/jobs/search/` clásico.
 
 ### Criterios de aceptación
 
@@ -53,9 +53,9 @@ Va **después** de la fase 05 (Chrome y parsers) y **antes** de la 06 (recolecci
 
 ### Casos de borde y errores
 
-- [ ] **CB-01:** Perfil sin secciones Dominado/En aprendizaje: tuplas vacías, sin crash.
-- [ ] **CB-02:** `searches` con varias ubicaciones en un paso: error de validación (el mapa `geoId` lo cierra la fase 06).
-- [ ] **CB-03:** `rubric` que no suma 100: error con campo nombrado.
+- [x] **CB-01:** Perfil sin secciones Dominado/En aprendizaje: tuplas vacías, sin crash.
+- [x] **CB-02:** `searches` con varias ubicaciones en un paso: error de validación (el mapa `geoId` lo cierra la fase 06).
+- [x] **CB-03:** `rubric` que no suma 100: error con campo nombrado.
 
 ### Huecos
 

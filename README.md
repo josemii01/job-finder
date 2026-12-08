@@ -14,7 +14,16 @@ uv sync
 
 Copia `profile.example.md` a `profile.md` y `criteria.example.yaml` a `criteria.yaml`. Esos ficheros, `.env` y `data/` no se versionan. `.env.example` es la plantilla de variables.
 
-El perfil de ejemplo sigue secciones tipo job-helper (Dominado / En aprendizaje, qué busco, etc.), reescritas aquí. El YAML largo está en `criteria.ventura.example.yaml`; el cargador actual usa el formato corto de `criteria.example.yaml` hasta cerrar la **fase 05b** (`docs/05b-perfil-criterios/`). Perfil de Chrome: `data/chrome-profile/` (no `.job-helper/`).
+### Perfil vs criterios (fase 05b)
+
+- **`profile.md`** es narrativo: resumen, stack con **Dominado** y **En aprendizaje**, qué buscas. El dominio extrae esos términos para la puntuación de stack.
+- **`criteria.yaml`** es operativo: `searches`, `limits` (incluye `fit_threshold` de la shortlist), `preferences`, `exclusions`, `rubric`, `rules` y `accepted_languages` en la raíz.
+
+Perfil de Chrome: `data/chrome-profile/` (no rutas `.job-helper/` de Ventura).
+
+#### Migración desde el YAML corto (fase 03)
+
+Si tu `criteria.yaml` local solo tenía `preferences` y `weights`, sustitúyelo copiando la plantilla actual de `criteria.example.yaml` y adaptándola. El cargador **ya no** acepta ese formato: sin `searches` verás un error que nombra el campo. Los pesos pasan a la sección `rubric` (nombres distintos, suma 100). El umbral de shortlist es `limits.fit_threshold`, no `shortlist_threshold`.
 
 ## Shortlist diaria (sin Chrome)
 
@@ -36,7 +45,7 @@ Abrir Chrome con depuración remota en `127.0.0.1` y guardar el puerto en `data/
 uv run python -m job_finder.infrastructure.browser.open_chrome
 ```
 
-Desde Python, `ChromeSession.connect()` lee ese puerto y se enlaza por CDP. `close()` suelta Playwright y borra `data/chrome-port`; **no** mata el proceso de Chrome. Sin cookie `li_at` verás un error que pide iniciar sesión en esa ventana.
+Desde Python, `ChromeSession.connect()` lee ese puerto y se enlaza por CDP. `close()` suelta Playwright y borra `data/chrome-port`; **no** mata el proceso de Chrome. La política de sesión rechaza automatización (`navigator.webdriver`) y, sin cookie `li_at`, pide iniciar sesión a mano en esa ventana (sin teclear credenciales desde el código).
 
 Si Chrome no arranca, no quedará `data/chrome-port`. Puedes fijar la ruta del ejecutable con la variable de entorno `CHROME_EXECUTABLE`.
 

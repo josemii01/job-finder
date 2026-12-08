@@ -6,6 +6,7 @@ from typing import Any
 
 from playwright.sync_api import Browser, Page, Playwright, sync_playwright
 
+from job_finder.domain.session_policy import SessionVerdict, evaluate_session
 from job_finder.infrastructure.browser.open_chrome import CHROME_PORT_FILE
 from job_finder.shared.errors import not_found_error, validation_error
 from job_finder.shared.project_paths import PROJECT_ROOT
@@ -65,7 +66,23 @@ class ChromeSession:
             _page=page,
             _port_path=port_path,
         )
-        if not session._has_login_cookie(context):
+        automation_detected = bool(page.evaluate("() => Boolean(navigator.webdriver)"))
+        has_li_at = session._has_login_cookie(context)
+        verdict = evaluate_session(
+            has_li_at=has_li_at,
+            automation_detected=automation_detected,
+        )
+        if verdict is SessionVerdict.AUTOMATION_DETECTED:
+            session._disconnect_only()
+            raise validation_error(
+                code="session.automation_detected",
+                message=(
+                    "session rejected: browser automation detected "
+                    "(use the dedicated Chrome window from open_chrome)"
+                ),
+                field="webdriver",
+            )
+        if verdict is SessionVerdict.LOGIN_REQUIRED:
             session._disconnect_only()
             raise validation_error(
                 code="session.login_required",
