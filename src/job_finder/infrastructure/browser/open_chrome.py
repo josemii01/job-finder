@@ -43,6 +43,7 @@ def open_chrome(
     *,
     project_root: Path | None = None,
     profile_dir: Path | None = None,
+    block_until_exit: bool = False,
 ) -> int:
     root = project_root or PROJECT_ROOT
     data = root / "data"
@@ -63,7 +64,7 @@ def open_chrome(
         "about:blank",
     ]
     try:
-        subprocess.Popen(
+        process = subprocess.Popen(
             args,
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
@@ -75,6 +76,10 @@ def open_chrome(
         raise OSError(f"failed to start Chrome: {exc}") from exc
 
     port_path.write_text(str(port), encoding="utf-8")
+    if block_until_exit:
+        process.wait()
+        if port_path.exists():
+            port_path.unlink()
     return port
 
 

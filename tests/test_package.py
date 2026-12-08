@@ -7,6 +7,16 @@ from job_finder.infrastructure.storage import __name__ as storage_name
 from job_finder.shared.project_paths import PROJECT_ROOT
 
 
+def test_bootstrap_facade_exports() -> None:
+    from job_finder import bootstrap
+
+    assert hasattr(bootstrap, "list_daily_shortlist")
+    assert hasattr(bootstrap, "first_login")
+    assert hasattr(bootstrap, "check_local_files")
+    assert hasattr(bootstrap, "DailyShortlistError")
+    assert hasattr(bootstrap, "DailyShortlistView")
+
+
 def test_package_imports() -> None:
     assert domain_name.endswith("domain")
     assert application_name.endswith("application")

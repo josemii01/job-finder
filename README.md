@@ -66,6 +66,26 @@ uv run python -c "from job_finder.bootstrap.linkedin_shortlist import create_lin
 
 La variante de fase 04 con `create_daily_shortlist_runner` sigue usando ofertas de ejemplo en memoria.
 
+## Notebook diario (fase 07)
+
+Flujo recomendado en Jupyter (`notebooks/daily_shortlist.ipynb`):
+
+```text
+uv sync --group dev
+uv run jupyter lab
+```
+
+Las celdas usan `from job_finder import bootstrap` (fachada, fase 07b): `bootstrap.check_local_files()`, `bootstrap.first_login()`, `bootstrap.list_daily_shortlist()`.
+
+Orden de celdas:
+
+1. Comprobar `profile.md` y `criteria.yaml`.
+2. **Primer login:** `bootstrap.first_login()` — Chrome en `data/chrome-profile/`, sesión a mano, cerrar ventana al terminar.
+3. En terminal: `uv run python -m job_finder.infrastructure.browser.open_chrome` y dejar Chrome abierto.
+4. `bootstrap.list_daily_shortlist()` y celda de resultado (subnotas, total; vacío → “sin ofertas hoy”).
+
+Errores de negocio muestran un mensaje claro; errores técnicos un texto genérico sin trazas ni secretos. El notebook versionado no incluye salidas de ejecución.
+
 ## Verificación
 
 ```text
