@@ -36,7 +36,7 @@ def make_limits(**overrides: int) -> Limits:
 def make_search_step(**overrides: object) -> SearchStep:
     data: dict[str, object] = {
         "roles": ("desarrollador backend",),
-        "locations": ("Madrid",),
+        "locations": ("Spain",),
         "modality": ("remote",),
         "posted_within": "f_TPR=r86400",
     }

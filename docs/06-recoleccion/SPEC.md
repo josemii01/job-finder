@@ -1,6 +1,6 @@
 ## Spec
 
-> Estado: **Borrador** · Creada: 2026-12-06 · Aprobada: — · Fase: 06 Recolección
+> Estado: **Implementada** · Creada: 2026-12-06 · Aprobada: 2026-12-08 · Fase: 06 Recolección
 
 Observación de UI (diciembre 2026, cuenta logueada, Chrome por CDP): LinkedIn migró empleos a **AI job search**. No se asumen parámetros ni cajas de la búsqueda clásica.
 
@@ -11,19 +11,19 @@ Observación de UI (diciembre 2026, cuenta logueada, Chrome por CDP): LinkedIn m
 
 ### Requerimientos funcionales
 
-- [ ] **RF-01:** `build_search_steps` parte de `criteria.searches` (fase 05b). Cada búsqueda es un paso: texto de consulta (roles y modalidades pedidas), **un** `geoId` del **mapa de esta spec**, y recencia si los criterios la piden. Resultados en `/jobs/search-results/` (no `/jobs/search/` clásico de job-helper). El `geoId` va siempre en la URL. Tras Enter, LinkedIn deja `?origin=JOBS_HOME_SEARCH_BUTTON` **sin** `keywords`: si se recarga o se construye la URL, hay que poner `keywords` el código.
-- [ ] **RF-02:** Una sola caja: `input[placeholder='Describe the job you want']`. No existe `input[aria-label='Search by title, skill, or company']`. No hay caja de ubicación fiable: no escribir ciudad en un campo de sitio. `f_WT` **no filtra**; remoto/híbrido/presencial se escribe en el texto (p. ej. `Python developer remote or hybrid`). Clics permitidos: enviar la búsqueda (Enter) y abrir hasta 30 fichas de oferta de la lista. No perfiles, no login, no candidaturas, no Easy Apply.
-- [ ] **RF-03:** Límites: `limits.max_searches` y `limits.max_offers_opened` del YAML (fase 05b), con techo del dominio (`MAX_SEARCHES` / `MAX_OPENED_OFFERS`, hoy 3 y 30). No reabre vistas / rechazadas / aplicadas. No persiste descripciones aquí (eso es estado de ids).
-- [ ] **RF-04:** `detect_risk` por URL, título e iframes visibles: captcha, actividad inusual, sesión cerrada. Ante señal: para, escribe `run-block`, deja Chrome abierto en esa página.
-- [ ] **RF-05:** Implementa el puerto `OfferSource` para cablearlo al caso de uso de la fase 04.
-- [ ] **RF-06:** Cero tarjetas es señal de posible cambio de LinkedIn, no un éxito silencioso. Una búsqueda vacía: aviso `zero_cards` y sigue con las demás. Si **todas** las búsquedas del lote dan 0 tarjetas: el lote falla (no shortlist vacía como si no hubiera ofertas). Tests de dobles/fixtures con ofertas esperadas **fallan** si extraen 0 tarjetas.
+- [x] **RF-01:** `build_search_steps` parte de `criteria.searches` (fase 05b). Cada búsqueda es un paso: texto de consulta (roles y modalidades pedidas), **un** `geoId` del **mapa de esta spec**, y recencia si los criterios la piden. Resultados en `/jobs/search-results/` (no `/jobs/search/` clásico de job-helper). El `geoId` va siempre en la URL. Tras Enter, LinkedIn deja `?origin=JOBS_HOME_SEARCH_BUTTON` **sin** `keywords`: si se recarga o se construye la URL, hay que poner `keywords` el código.
+- [x] **RF-02:** Una sola caja: `input[placeholder='Describe the job you want']`. No existe `input[aria-label='Search by title, skill, or company']`. No hay caja de ubicación fiable: no escribir ciudad en un campo de sitio. `f_WT` **no filtra**; remoto/híbrido/presencial se escribe en el texto (p. ej. `Python developer remote or hybrid`). Clics permitidos: enviar la búsqueda (Enter) y abrir hasta 30 fichas de oferta de la lista. No perfiles, no login, no candidaturas, no Easy Apply.
+- [x] **RF-03:** Límites: `limits.max_searches` y `limits.max_offers_opened` del YAML (fase 05b), con techo del dominio (`MAX_SEARCHES` / `MAX_OPENED_OFFERS`, hoy 3 y 30). No reabre vistas / rechazadas / aplicadas. No persiste descripciones aquí (eso es estado de ids).
+- [x] **RF-04:** `detect_risk` por URL, título e iframes visibles: captcha, actividad inusual, sesión cerrada. Ante señal: para, escribe `run-block`, deja Chrome abierto en esa página.
+- [x] **RF-05:** Implementa el puerto `OfferSource` para cablearlo al caso de uso de la fase 04.
+- [x] **RF-06:** Cero tarjetas es señal de posible cambio de LinkedIn, no un éxito silencioso. Una búsqueda vacía: aviso `zero_cards` y sigue con las demás. Si **todas** las búsquedas del lote dan 0 tarjetas: el lote falla (no shortlist vacía como si no hubiera ofertas). Tests de dobles/fixtures con ofertas esperadas **fallan** si extraen 0 tarjetas.
 
 ### Requerimientos no funcionales (límites)
 
-- [ ] **RNF-01:** Pausas humanas; scroll con rueda, no JS inyectado para desplazarse.
-- [ ] **RNF-02:** Tests con página doble y HTML de fixture, no contra LinkedIn real.
-- [ ] **RNF-03:** Riesgo de condiciones de uso de LinkedIn: ya declarado en constitución; no ampliar escritura ni clics más allá de RF-02.
-- [ ] **RNF-04:** No usar `f_WT`. No usar `f_TPR` hasta cerrar el hueco de fecha. No navegar a `/jobs/search/`.
+- [x] **RNF-01:** Pausas humanas; scroll con rueda, no JS inyectado para desplazarse.
+- [x] **RNF-02:** Tests con página doble y HTML de fixture, no contra LinkedIn real.
+- [x] **RNF-03:** Riesgo de condiciones de uso de LinkedIn: ya declarado en constitución; no ampliar escritura ni clics más allá de RF-02.
+- [x] **RNF-04:** No usar `f_WT`. No usar `f_TPR` hasta cerrar el hueco de fecha. No navegar a `/jobs/search/`.
 
 ### Criterios de aceptación
 
@@ -49,10 +49,10 @@ Observación de UI (diciembre 2026, cuenta logueada, Chrome por CDP): LinkedIn m
 
 ### Casos de borde y errores
 
-- [ ] **CB-01:** Varias ubicaciones en un `Search`: error de validación.
-- [ ] **CB-02:** Ubicación fuera del mapa: error.
-- [ ] **CB-03:** geoId sugerido no coincide con el mapa: error.
-- [ ] **CB-04:** Tras Enter, si la URL no lleva `keywords`, el recolector lo añade antes de recargar o de seguir.
+- [x] **CB-01:** Varias ubicaciones en un `Search`: error de validación.
+- [x] **CB-02:** Ubicación fuera del mapa: error.
+- [x] **CB-03:** geoId sugerido no coincide con el mapa: error.
+- [x] **CB-04:** Tras Enter, si la URL no lleva `keywords`, el recolector lo añade antes de recargar o de seguir.
 
 ### Huecos
 
