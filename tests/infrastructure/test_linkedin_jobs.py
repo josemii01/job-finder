@@ -99,7 +99,8 @@ class FakeStateStore:
     def is_new(self, offer_id: str) -> bool:
         if self._new_ids is not None:
             return offer_id in self._new_ids
-        return offer_id not in self._status
+        status = self.get_status(offer_id)
+        return status is None or status is OfferStatus.DEFERRED
 
     def get_status(self, offer_id: str) -> OfferStatus | None:
         return self._status.get(offer_id)
@@ -112,6 +113,35 @@ def _html_files() -> tuple[str, str, str]:
         (fixtures / "ai_job_detail.html").read_text(encoding="utf-8"),
         (fixtures / "ai_job_list_empty.html").read_text(encoding="utf-8"),
     )
+
+
+def test_collect_counts_skipped_already_seen(tmp_path: Path) -> None:
+    from datetime import UTC, datetime
+
+    list_html, detail_html, _ = _html_files()
+    page = FakePage(list_html=list_html, detail_html=detail_html)
+    criteria = make_criteria(
+        limits=Limits(
+            max_searches=1,
+            max_offers_opened=5,
+            max_profiles_visited=5,
+            fit_threshold=70,
+        ),
+        searches=(make_search_step(locations=("Spain",)),),
+    )
+    store = FakeStateStore()
+    store.mark("9001", OfferStatus.SEEN, at=datetime(2026, 12, 7, tzinfo=UTC))
+    collector = LinkedInJobSearch(
+        page,
+        criteria,
+        store,
+        FileRunBrake(tmp_path / "run-block"),
+        sleep=lambda _s: None,
+        plans=build_search_steps(criteria),
+    )
+    offers = collector.collect()
+    assert len(offers) == 1
+    assert collector.skipped_already_seen == 1
 
 
 def test_collect_opens_offers_from_fixture_list(tmp_path: Path) -> None:

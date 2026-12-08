@@ -12,10 +12,10 @@ FORBIDDEN = (
 )
 
 
-def test_notebook_has_four_code_cells_without_outputs() -> None:
+def test_notebook_has_five_code_cells_without_outputs() -> None:
     data = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
     code_cells = [c for c in data["cells"] if c["cell_type"] == "code"]
-    assert len(code_cells) == 4
+    assert len(code_cells) == 5
     all_source = ""
     for cell in code_cells:
         assert cell.get("outputs") == []
@@ -27,4 +27,5 @@ def test_notebook_has_four_code_cells_without_outputs() -> None:
     assert "bootstrap.check_local_files" in all_source
     assert "bootstrap.first_login" in all_source
     assert "bootstrap.list_daily_shortlist" in all_source
+    assert "bootstrap.mark_offer" in all_source
     assert "bootstrap.DailyShortlistError" in all_source
