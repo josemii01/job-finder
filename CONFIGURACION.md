@@ -48,7 +48,11 @@ El paso 2 abre Chrome dedicado en **LinkedIn login**. Si imprime `session alread
 
 5. **Celda 3 (listar):** `bootstrap.list_daily_shortlist()`. Abre Chrome dedicado si no hay uno listo; **no cierres** la ventana hasta que termine la celda.
 
-6. **Celda 4:** muestra el resultado.
+6. **Celda 4:** muestra el resumen de la pasada y el resultado (o mensaje si está vacía).
+
+7. **Celda 5 (opcional):** la celda imprime `id` y título de cada oferta. Rellena el diccionario `decisions` con `rechazado`, `aplicado` o `pendiente` solo para las que quieras guardar. Si dejas `decisions = {}` vacío, **no** se escribe nada en sqlite. Los ids también salen en la celda 4 (`Id: …`). `pendiente` vuelve a abrirse en el **siguiente** listado; si relistas el mismo día, pasa a `visto`.
+
+8. **Celda 6 (opcional):** `bootstrap.export_daily_shortlist(shortlist_view)` → `data/shortlist-YYYY-MM-DD.md` (incluye ubicación, subnotas, señales e id); `bootstrap.open_offer(item.url)` navega en Chrome dedicado (no candidata). Mantén Chrome abierto.
 
 Opcional (terminal): `uv run python -m job_finder.infrastructure.browser.open_chrome` si prefieres tener Chrome abierto antes de listar.
 

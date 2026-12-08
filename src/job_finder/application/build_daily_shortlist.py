@@ -42,19 +42,25 @@ def build_daily_shortlist(
         profile_terms = extract_profile_terms(profile_text)
         collected = unique_offers(offer_source.collect())
         instant = clock()
+        skipped_already_seen = int(getattr(offer_source, "skipped_already_seen", 0))
+        threshold = criteria.limits.fit_threshold
 
         scored: list[ScoredOffer] = []
+        excluded = 0
         for offer in collected:
             if not state_store.is_new(offer.id):
                 continue
             if exclude_offer(offer, criteria):
+                excluded += 1
                 continue
             fit = score_offer(offer, criteria, profile_terms=profile_terms)
             scored.append(ScoredOffer(offer=offer, score=fit))
 
+        below_threshold = sum(1 for item in scored if item.score.total < threshold)
+
         shortlist = build_shortlist(
             tuple(scored),
-            threshold=criteria.limits.fit_threshold,
+            threshold=threshold,
         )
 
         for offer in collected:
@@ -66,6 +72,9 @@ def build_daily_shortlist(
                 .isoformat()
                 .replace("+00:00", "Z"),
                 "offers_collected": len(collected),
+                "skipped_already_seen": skipped_already_seen,
+                "excluded": excluded,
+                "below_threshold": below_threshold,
                 "shortlist_count": len(shortlist.items),
             }
         )

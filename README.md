@@ -82,7 +82,9 @@ Orden de celdas:
 1. Comprobar `profile.md` y `criteria.yaml`.
 2. **Primer login:** `bootstrap.first_login()` — Chrome en `data/chrome-profile/`, sesión a mano, cerrar ventana al terminar.
 3. `bootstrap.list_daily_shortlist()` (abre Chrome dedicado si hace falta; no cerrar la ventana hasta que termine).
-4. Celda de resultado (subnotas, total; vacío → “sin ofertas hoy”).
+4. Celda de resultado (resumen de pasada, subnotas, total; vacío → mensaje).
+5. Celda opcional: rellenar el dict `decisions` y marcar con `bootstrap.mark_offer` (`rechazado`, `aplicado`, `pendiente`); vacío = no cambia sqlite.
+6. Celda opcional: `export_daily_shortlist` y `open_offer` en Chrome dedicado.
 
 Errores de negocio muestran un mensaje claro; errores técnicos un texto genérico sin trazas ni secretos. El notebook versionado no incluye salidas de ejecución.
 
@@ -119,6 +121,18 @@ Registro de tratamiento en [docs/DATOS.md](docs/DATOS.md): responsable, ficheros
 ## Listado real (fase 10)
 
 Correcciones para usar LinkedIn en vivo desde el notebook: `ensure_chrome_open` dentro de `list_daily_shortlist`, selectores en español, extracción de tarjetas y puntuación con título/ubicación, mensajes cuando la shortlist queda vacía. Detalle: [docs/10-correcciones-listado-real/SPEC.md](docs/10-correcciones-listado-real/SPEC.md). Guía local: [CONFIGURACION.md](CONFIGURACION.md).
+
+## Decisiones y resumen (fase 11)
+
+Tras el listado: `DailyShortlistView.summary` (abiertas, ya vistas, excluidas, bajo umbral, shortlist) y `bootstrap.mark_offer(id, "rechazado"|"aplicado"|"pendiente")`. Spec: [docs/11-decisiones-y-resumen/SPEC.md](docs/11-decisiones-y-resumen/SPEC.md).
+
+## Abrir y exportar (fase 12)
+
+Depende de la 11 (`id` y `url` en la vista). `bootstrap.open_offer(url)` abre la ficha en Chrome dedicado (no candidata). `bootstrap.export_daily_shortlist(view)` escribe `data/shortlist-YYYY-MM-DD.md`. Spec: [docs/12-abrir-y-exportar/SPEC.md](docs/12-abrir-y-exportar/SPEC.md).
+
+## Decisiones manuales y export rico (fase 13)
+
+El paso 5 lista ids y solo marca ofertas que pongas en `decisions`. El Markdown exportado incluye ubicación, subnotas, señales e id además de título, empresa, total y URL. Spec: [docs/13-decisiones-manuales-y-export-rico/SPEC.md](docs/13-decisiones-manuales-y-export-rico/SPEC.md).
 
 ## Verificación
 

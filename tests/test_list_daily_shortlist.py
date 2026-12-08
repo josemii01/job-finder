@@ -60,8 +60,11 @@ def test_returns_view_with_scores(
 
     monkeypatch.setattr(list_mod, "_run_shortlist", lambda root: fake_runner(root)())
     view = list_daily_shortlist(tmp_path)
+    assert view.items[0].id == "1"
+    assert view.items[0].url == "https://www.linkedin.com/jobs/view/1"
     assert view.items[0].total == 72
     assert view.items[0].notes["stack"] == 80
+    assert "1 en shortlist" in view.summary
 
 
 def test_domain_risk_maps_to_safe_message(

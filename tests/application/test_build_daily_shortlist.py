@@ -37,7 +37,8 @@ class InMemoryOfferStateStore:
         self._status[offer_id] = status
 
     def is_new(self, offer_id: str) -> bool:
-        return offer_id not in self._status
+        status = self.get_status(offer_id)
+        return status is None or status is OfferStatus.DEFERRED
 
     def get_status(self, offer_id: str) -> OfferStatus | None:
         return self._status.get(offer_id)
@@ -92,8 +93,12 @@ def test_scenario_1_at_most_five_with_scores_and_subscores() -> None:
     for item in shortlist.items:
         assert item.score.total >= 70
         assert item.score.stack >= 0
-    assert log.entries[-1]["shortlist_count"] == 5
-    assert log.entries[-1]["offers_collected"] == 7
+    entry = log.entries[-1]
+    assert entry["shortlist_count"] == 5
+    assert entry["offers_collected"] == 7
+    assert entry["skipped_already_seen"] == 0
+    assert entry["excluded"] == 0
+    assert entry["below_threshold"] == 0
 
 
 def test_scenario_2_seen_offer_not_in_shortlist_on_second_run() -> None:
@@ -120,6 +125,18 @@ def test_scenario_3_empty_shortlist_marks_evaluated_as_seen() -> None:
     assert state.get_status("low-1") == OfferStatus.SEEN
     assert state.get_status("low-2") == OfferStatus.SEEN
     assert log.entries[-1]["shortlist_count"] == 0
+
+
+def test_deferred_offer_scored_then_seen() -> None:
+    offers = (make_offer(id="def"), make_offer(id="other"))
+    state = InMemoryOfferStateStore()
+    state.mark("def", OfferStatus.DEFERRED, at=FIXED_NOW)
+    execute, state_after, _ = _runner(offers=offers, state=state)
+    shortlist = execute()
+
+    ids = {item.offer.id for item in shortlist.items}
+    assert "def" in ids
+    assert state_after.get_status("def") == OfferStatus.SEEN
 
 
 def test_rejected_and_applied_never_reopened() -> None:

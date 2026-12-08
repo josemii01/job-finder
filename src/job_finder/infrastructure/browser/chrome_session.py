@@ -12,6 +12,7 @@ from job_finder.shared.errors import not_found_error, validation_error
 from job_finder.shared.project_paths import PROJECT_ROOT
 
 LI_AT_COOKIE = "li_at"
+_NAV_TIMEOUT_MS = 60_000
 
 
 @dataclass
@@ -110,6 +111,13 @@ class ChromeSession:
     @property
     def page(self) -> Page:
         return self._page
+
+    def goto(self, url: str) -> None:
+        self._page.goto(
+            url,
+            timeout=_NAV_TIMEOUT_MS,
+            wait_until="domcontentloaded",
+        )
 
     def close(self) -> None:
         """Disconnect Playwright only; Chrome and chrome-port stay for the next run."""
