@@ -2,13 +2,13 @@
 
 ### Fase 1: Preparación
 
-- [ ] **TASK-01:** Fases 04 y 05 en verde.
+- [ ] **TASK-01:** Fases 05 y 05b en verde.
   - **Agente:** `code-tester`
   - **Ronda:** 0
 
 ### Fase 2: Implementación
 
-- [ ] **TASK-02:** Pasos de búsqueda (mapa geoId verificado, `/jobs/search-results/`, `keywords`, sin `f_WT`), detección de riesgo, presupuesto y `RunBrake`.
+- [ ] **TASK-02:** `build_search_steps` desde `criteria.searches`; mapa geoId de **esta** spec (no el de job-helper: Madrid no verificado); `/jobs/search-results/`, `keywords`, sin `f_WT`; riesgo, presupuesto (techo de dominio + `limits` YAML) y `RunBrake`.
   - **Agente:** `code-developer`
   - **Ronda:** 1
 - [ ] **TASK-03:** `LinkedInJobSearch` como `OfferSource` (caja AI job search, límites, no reabrir, lote a 0 tarjetas falla).

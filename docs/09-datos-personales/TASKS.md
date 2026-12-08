@@ -8,7 +8,7 @@
 
 ### Fase 2: Implementación
 
-- [ ] **TASK-02:** Redactar el documento de datos (responsable, categorías, envíos, plazos, huecos) alineado con el código real.
+- [ ] **TASK-02:** Redactar el documento de datos (responsable, categorías, `profile.md` / `criteria.yaml` / `data/`, envíos, plazos, huecos) alineado con el código real. Texto propio.
   - **Agente:** `concept-developer`
   - **Ronda:** 1
 - [ ] **TASK-03:** Enlazar desde README y constitución.

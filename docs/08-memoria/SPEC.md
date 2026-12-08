@@ -10,7 +10,7 @@
 ### Requerimientos funcionales
 
 - [ ] **RF-01:** Memoria semántica local (Mem0 + Qdrant). Al guardar, sin inferencia: no extrae hechos ni usa el chat.
-- [ ] **RF-02:** Se envía a embeddings el texto del perfil y el título y la descripción de cada oferta evaluada. Id, empresa, URL y total son metadatos locales, no van en el texto enviado.
+- [ ] **RF-02:** Se envía a embeddings el **texto de `profile.md`** (secciones de la fase 05b, no el YAML de criterios) y el título y la descripción de cada oferta evaluada. Id, empresa, URL y total son metadatos locales, no van en el texto enviado. Proveedor: **OpenAI** (`text-embedding-3-small`), no la API OpenCode de job-helper.
 - [ ] **RF-03:** El contacto de contratación no se persiste ni se envía.
 - [ ] **RF-04:** Cada oferta guardada lleva `saved_at`. A los 30 días queda bloqueada. El purge a mano borra las que ya cumplieron el plazo de conservación acordado.
 - [ ] **RF-05:** La shortlist funciona igual si esta fase no se hace.
@@ -51,3 +51,4 @@ Ninguno. Proveedor de embeddings: **OpenAI**, modelo `text-embedding-3-small`. C
 
 - `docs/00-constitucion/SPEC.md`
 - `docs/04-shortlist-falsa/SPEC.md`
+- `docs/05b-perfil-criterios/SPEC.md`

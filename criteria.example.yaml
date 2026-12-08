@@ -1,4 +1,6 @@
 # Criterios de ejemplo (ficticios). Copia a criteria.yaml; ese fichero no se versiona.
+# Formato vigente hasta la fase 05b. Esquema largo de referencia: criteria.ventura.example.yaml
+# (ver docs/05b-perfil-criterios/).
 
 preferences:
   desired_seniority: mid
