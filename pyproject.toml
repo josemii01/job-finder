@@ -13,6 +13,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "import-linter>=2.3",
+    "jupyter>=1.1",
     "pytest>=8.3",
     "ruff>=0.8",
 ]
@@ -32,6 +33,7 @@ addopts = ["-q"]
 [tool.ruff]
 target-version = "py313"
 src = ["src", "tests"]
+extend-include = ["notebooks/*.ipynb"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
@@ -75,6 +77,7 @@ source_modules = [
 forbidden_modules = ["playwright"]
 ignore_imports = [
     "job_finder.bootstrap.linkedin_shortlist -> job_finder.infrastructure.browser.chrome_session",
+    "job_finder.bootstrap.first_login -> job_finder.infrastructure.browser.chrome_session",
 ]
 
 [[tool.importlinter.contracts]]

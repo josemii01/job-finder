@@ -14,6 +14,7 @@
 - [ ] **RF-03:** El contacto de contratación no se persiste ni se envía.
 - [ ] **RF-04:** Cada oferta guardada lleva `saved_at`. A los 30 días queda bloqueada. El purge a mano borra las que ya cumplieron el plazo de conservación acordado.
 - [ ] **RF-05:** La shortlist funciona igual si esta fase no se hace.
+- [ ] **RF-06:** El notebook **no** importa `infrastructure.ai` ni Mem0. `purge_old_offers` se expone como `bootstrap.purge_old_offers`. Si se cablea memoria en el listado, es **dentro** de `list_daily_shortlist` / runner, no en celdas. Qdrant se levanta en terminal, fuera del notebook (sin quinta celda de compose).
 
 ### Requerimientos no funcionales (límites)
 
@@ -52,3 +53,4 @@ Ninguno. Proveedor de embeddings: **OpenAI**, modelo `text-embedding-3-small`. C
 - `docs/00-constitucion/SPEC.md`
 - `docs/04-shortlist-falsa/SPEC.md`
 - `docs/05b-perfil-criterios/SPEC.md`
+- `docs/07b-bootstrap-notebook/SPEC.md` (el notebook sigue solo con la fachada bootstrap)

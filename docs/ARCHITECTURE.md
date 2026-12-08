@@ -10,7 +10,7 @@ Paquete Python `job_finder` (Python 3.13). Un solo proceso local; no hay API HTT
 
 | Rol | Ruta o glob | Notas |
 | --- | --- | --- |
-| Presentación | `notebooks/` | Notebook de cuatro celdas (fase 07). Puede no existir hasta esa fase. |
+| Presentación | `notebooks/` | Notebook de cuatro celdas (fase 07). Invoca **solo** `job_finder.bootstrap` (fachada, fase 07b). |
 | Aplicación | `src/job_finder/application/` | Casos de uso y puertos. |
 | Dominio | `src/job_finder/domain/` | Modelos, exclusiones, rúbrica, shortlist, presupuesto. |
 | Infraestructura | `src/job_finder/infrastructure/` | `browser/`, `storage/`, `ai/` independientes entre sí. |
@@ -27,7 +27,7 @@ Paquete Python `job_finder` (Python 3.13). Un solo proceso local; no hay API HTT
 | `src/job_finder/infrastructure/browser/` | Infraestructura | Único sitio permitido para Playwright. |
 | `src/job_finder/infrastructure/storage/` | Infraestructura | Único sitio permitido para YAML. |
 | `src/job_finder/infrastructure/ai/` | Infraestructura | Único sitio permitido para LangChain, LangGraph y Mem0. |
-| `notebooks/` | Presentación | Invoca casos de uso; no contiene reglas de puntuación ni parsers. |
+| `notebooks/` | Presentación | Invoca **solo** `job_finder.bootstrap` (fachada); no contiene reglas de puntuación ni parsers. |
 | `src/job_finder/bootstrap/` | Raíz de composición | Crea adaptadores concretos. No es una capa. |
 
 ## Intensidad y organización
