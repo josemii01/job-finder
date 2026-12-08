@@ -1,6 +1,6 @@
 ## Spec
 
-> Estado: **Borrador** · Creada: 2026-12-06 · Aprobada: — · Fase: 08 Memoria (opcional)
+> Estado: **Implementada** · Creada: 2026-12-06 · Aprobada: 2026-12-08 · Fase: 08 Memoria (opcional)
 
 ### Metadata
 
@@ -9,18 +9,18 @@
 
 ### Requerimientos funcionales
 
-- [ ] **RF-01:** Memoria semántica local (Mem0 + Qdrant). Al guardar, sin inferencia: no extrae hechos ni usa el chat.
-- [ ] **RF-02:** Se envía a embeddings el **texto de `profile.md`** (secciones de la fase 05b, no el YAML de criterios) y el título y la descripción de cada oferta evaluada. Id, empresa, URL y total son metadatos locales, no van en el texto enviado. Proveedor: **OpenAI** (`text-embedding-3-small`), no la API OpenCode de job-helper.
-- [ ] **RF-03:** El contacto de contratación no se persiste ni se envía.
-- [ ] **RF-04:** Cada oferta guardada lleva `saved_at`. A los 30 días queda bloqueada. El purge a mano borra las que ya cumplieron el plazo de conservación acordado.
-- [ ] **RF-05:** La shortlist funciona igual si esta fase no se hace.
-- [ ] **RF-06:** El notebook **no** importa `infrastructure.ai` ni Mem0. `purge_old_offers` se expone como `bootstrap.purge_old_offers`. Si se cablea memoria en el listado, es **dentro** de `list_daily_shortlist` / runner, no en celdas. Qdrant se levanta en terminal, fuera del notebook (sin quinta celda de compose).
+- [x] **RF-01:** Memoria semántica local (Mem0 + Qdrant). Al guardar, sin inferencia: no extrae hechos ni usa el chat.
+- [x] **RF-02:** Se envía a embeddings el **texto de `profile.md`** (secciones de la fase 05b, no el YAML de criterios) y el título y la descripción de cada oferta evaluada. Id, empresa, URL y total son metadatos locales, no van en el texto enviado. Proveedor: **OpenAI** (`text-embedding-3-small`), no la API OpenCode de job-helper.
+- [x] **RF-03:** El contacto de contratación no se persiste ni se envía.
+- [x] **RF-04:** Cada oferta guardada lleva `saved_at`. A los 30 días queda bloqueada. El purge a mano borra las que ya cumplieron el plazo de conservación acordado.
+- [x] **RF-05:** La shortlist funciona igual si esta fase no se hace.
+- [x] **RF-06:** El notebook **no** importa `infrastructure.ai` ni Mem0. `purge_old_offers` se expone como `bootstrap.purge_old_offers`. Si se cablea memoria en el listado, es **dentro** de `list_daily_shortlist` / runner, no en celdas. Qdrant se levanta en terminal, fuera del notebook (sin quinta celda de compose).
 
 ### Requerimientos no funcionales (límites)
 
-- [ ] **RNF-01:** LangChain/LangGraph/Mem0 solo en `ai/`.
-- [ ] **RNF-02:** Qdrant en localhost. Telemetría de Mem0 desactivada.
-- [ ] **RNF-03:** Tests sin Qdrant real (dobles).
+- [x] **RNF-01:** LangChain/LangGraph/Mem0 solo en `ai/`.
+- [x] **RNF-02:** Qdrant en localhost. Telemetría de Mem0 desactivada.
+- [x] **RNF-03:** Tests sin Qdrant real (dobles).
 
 ### Criterios de aceptación
 
@@ -41,8 +41,8 @@
 
 ### Casos de borde y errores
 
-- [ ] **CB-01:** Oferta sin `saved_at`: el purge no la borra.
-- [ ] **CB-02:** Error de API de embeddings: no se filtra la clave en la traza (relanzar sin causa).
+- [x] **CB-01:** Oferta sin `saved_at`: el purge no la borra.
+- [x] **CB-02:** Error de API de embeddings: no se filtra la clave en la traza (relanzar sin causa).
 
 ### Huecos
 

@@ -15,6 +15,7 @@ def test_bootstrap_facade_exports() -> None:
     assert hasattr(bootstrap, "check_local_files")
     assert hasattr(bootstrap, "DailyShortlistError")
     assert hasattr(bootstrap, "DailyShortlistView")
+    assert hasattr(bootstrap, "purge_old_offers")
 
 
 def test_package_imports() -> None:

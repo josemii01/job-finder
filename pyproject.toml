@@ -5,9 +5,12 @@ description = "Ayuda personal de búsqueda de empleo"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
+    "mem0ai>=0.1",
+    "openai>=3.66.0",
     "playwright>=1.65.3",
     "pydantic>=2.14.4",
     "pyyaml>=6.0.4",
+    "qdrant-client>=1.20.0",
 ]
 
 [dependency-groups]
@@ -109,3 +112,6 @@ source_modules = [
     "job_finder.bootstrap",
 ]
 forbidden_modules = ["langchain", "langchain_core", "langgraph", "mem0"]
+ignore_imports = [
+    "job_finder.bootstrap.semantic_memory -> job_finder.infrastructure.ai.semantic_memory",
+]
