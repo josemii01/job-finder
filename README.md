@@ -84,6 +84,7 @@ Orden de celdas:
 3. `bootstrap.list_daily_shortlist()` (abre Chrome dedicado si hace falta; no cerrar la ventana hasta que termine).
 4. Celda de resultado (resumen de pasada, subnotas, total; vacío → mensaje).
 5. Celda opcional: `bootstrap.mark_offer` (`rechazado`, `aplicado`, `pendiente`).
+6. Celda opcional: `export_daily_shortlist` y `open_offer` en Chrome dedicado.
 
 Errores de negocio muestran un mensaje claro; errores técnicos un texto genérico sin trazas ni secretos. El notebook versionado no incluye salidas de ejecución.
 
@@ -127,7 +128,7 @@ Tras el listado: `DailyShortlistView.summary` (abiertas, ya vistas, excluidas, b
 
 ## Abrir y exportar (fase 12)
 
-Depende de la 11 (`id` y `url` en la vista). `bootstrap.open_offer(url)` abre la ficha en Chrome dedicado (no candidata). `bootstrap.export_daily_shortlist` escribe `data/shortlist-YYYY-MM-DD.md`. Spec: [docs/12-abrir-y-exportar/SPEC.md](docs/12-abrir-y-exportar/SPEC.md). Implementar después de la 11.
+Depende de la 11 (`id` y `url` en la vista). `bootstrap.open_offer(url)` abre la ficha en Chrome dedicado (no candidata). `bootstrap.export_daily_shortlist(view)` escribe `data/shortlist-YYYY-MM-DD.md`. Spec: [docs/12-abrir-y-exportar/SPEC.md](docs/12-abrir-y-exportar/SPEC.md).
 
 ## Verificación
 
