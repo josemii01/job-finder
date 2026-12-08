@@ -10,6 +10,22 @@ class ShortlistMarkdownItem:
     company: str
     total: int
     url: str
+    offer_id: str
+    location: str = ""
+    notes: dict[str, int] | None = None
+    signals: tuple[str, ...] = ()
+
+
+def _format_notes(notes: dict[str, int] | None) -> str:
+    if not notes:
+        return "ninguna"
+    return ", ".join(f"{key}: {value}" for key, value in sorted(notes.items()))
+
+
+def _format_signals(signals: tuple[str, ...]) -> str:
+    if not signals:
+        return "ninguna"
+    return ", ".join(signals)
 
 
 def write_shortlist_markdown(
@@ -28,8 +44,15 @@ def write_shortlist_markdown(
         if summary.strip():
             lines.append(summary.strip())
             lines.append("")
-        for item in items:
-            lines.append(f"- **{item.title}** — {item.company} — {item.total}")
-            lines.append(f"  {item.url}")
+        for index, item in enumerate(items, start=1):
+            lines.append(f"### {index}. {item.title}")
+            lines.append(f"- Empresa: {item.company}")
+            if item.location.strip():
+                lines.append(f"- Ubicación: {item.location.strip()}")
+            lines.append(f"- Total: {item.total}")
+            lines.append(f"- Id: {item.offer_id}")
+            lines.append(f"- Subnotas: {_format_notes(item.notes)}")
+            lines.append(f"- Señales: {_format_signals(item.signals)}")
+            lines.append(f"- URL: {item.url}")
             lines.append("")
     path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")

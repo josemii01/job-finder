@@ -1,4 +1,5 @@
 import json
+import re
 
 from job_finder.shared.project_paths import PROJECT_ROOT
 
@@ -9,6 +10,10 @@ FORBIDDEN = (
     "playwright",
     "job_finder.bootstrap.list_daily_shortlist",
     "job_finder.bootstrap.first_login",
+)
+AUTO_MARK_PATTERN = re.compile(
+    r"items\[0\].*mark_offer\([^)]*[\"']pendiente[\"']",
+    re.DOTALL,
 )
 
 
@@ -28,6 +33,9 @@ def test_notebook_has_six_code_cells_without_outputs() -> None:
     assert "bootstrap.first_login" in all_source
     assert "bootstrap.list_daily_shortlist" in all_source
     assert "bootstrap.mark_offer" in all_source
+    assert "decisions = {" in all_source
+    assert "Id:" in all_source or "item.id" in all_source
+    assert not AUTO_MARK_PATTERN.search(all_source)
     assert "bootstrap.export_daily_shortlist" in all_source
     assert "bootstrap.open_offer" in all_source
     assert "bootstrap.DailyShortlistError" in all_source

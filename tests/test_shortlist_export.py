@@ -23,16 +23,47 @@ def test_write_shortlist_markdown_with_items(tmp_path: Path) -> None:
                 company="Acme",
                 total=72,
                 url="https://www.linkedin.com/jobs/view/1",
+                offer_id="1",
+                location="Madrid",
+                notes={"rol": 20, "stack": 15},
+                signals=("python", "remoto"),
             ),
         ),
         summary="Pasada: 1 en shortlist.",
     )
     text = path.read_text(encoding="utf-8")
     assert "# Shortlist 2026-12-08" in text
-    assert "**Dev**" in text
-    assert "Acme" in text
-    assert "72" in text
+    assert "### 1. Dev" in text
+    assert "Empresa: Acme" in text
+    assert "Ubicación: Madrid" in text
+    assert "Total: 72" in text
+    assert "Id: 1" in text
+    assert "rol: 20" in text
+    assert "stack: 15" in text
+    assert "python, remoto" in text
     assert "jobs/view/1" in text
+
+
+def test_write_shortlist_markdown_omits_empty_location(tmp_path: Path) -> None:
+    path = tmp_path / "out.md"
+    write_shortlist_markdown(
+        path,
+        date_iso="2026-12-08",
+        items=(
+            ShortlistMarkdownItem(
+                title="Dev",
+                company="Acme",
+                total=50,
+                url="https://www.linkedin.com/jobs/view/2",
+                offer_id="2",
+                location="",
+            ),
+        ),
+    )
+    text = path.read_text(encoding="utf-8")
+    assert "Ubicación:" not in text
+    assert "Subnotas: ninguna" in text
+    assert "Señales: ninguna" in text
 
 
 def test_export_daily_shortlist_overwrites_same_day(tmp_path: Path) -> None:
@@ -54,9 +85,10 @@ def test_export_daily_shortlist_overwrites_same_day(tmp_path: Path) -> None:
                 url="https://www.linkedin.com/jobs/view/9",
                 title="Role",
                 company="Co",
-                location="",
+                location="Remote",
                 total=80,
-                notes={},
+                notes={"fit": 40},
+                signals=("go",),
             ),
         ),
         message="",
@@ -64,5 +96,9 @@ def test_export_daily_shortlist_overwrites_same_day(tmp_path: Path) -> None:
     )
     export_daily_shortlist(view2, project_root=tmp_path, now=lambda: fixed)
     second = path.read_text(encoding="utf-8")
-    assert "Role" in second
+    assert "### 1. Role" in second
+    assert "Id: 9" in second
+    assert "Ubicación: Remote" in second
+    assert "fit: 40" in second
+    assert "go" in second
     assert "jobs/view/9" in second

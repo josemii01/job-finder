@@ -21,7 +21,7 @@ La base del tratamiento (interés legítimo, consentimiento, etc.) la valoras t�
 | Claves y opciones (p. ej. OpenAI) | `.env` (plantilla: `.env.example`) | No |
 | Estado de ofertas vistas (id, estado, fecha UTC) | `data/offer-state.sqlite` | No (`data/`) |
 | Log de pasadas (conteos, sin secretos) | `data/runs.jsonl` | No |
-| Shortlist exportada (título, empresa, puntuación, URL) | `data/shortlist-YYYY-MM-DD.md` (fase 12) | No (`data/`) |
+| Shortlist exportada (título, empresa, ubicación, puntuación, id, subnotas, señales, URL) | `data/shortlist-YYYY-MM-DD.md` (fases 12–13) | No (`data/`) |
 | Señal de freno manual | `data/run-block` | No |
 | Puerto CDP de Chrome | `data/chrome-port` | No |
 | Perfil y cookies de Chrome para LinkedIn | `data/chrome-profile/` | No |

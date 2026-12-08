@@ -31,6 +31,10 @@ def export_daily_shortlist(
             company=item.company,
             total=item.total,
             url=item.url,
+            offer_id=item.id,
+            location=item.location,
+            notes=dict(item.notes),
+            signals=item.signals,
         )
         for item in view.items
     )
