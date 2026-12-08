@@ -6,7 +6,7 @@
 
 ### Diseño técnico
 
-Puerto `SemanticMemory`. Mem0 inferencia off. `AiSettings` por parámetro, no `.env` dentro del caso de uso.
+Puerto `SemanticMemory`. Mem0 inferencia off. `AiSettings` por parámetro, no `.env` dentro del caso de uso. Embeddings OpenAI; el perfil vectorizado es el markdown local, no `criteria.yaml`. No copiar `.mem0/` de job-helper.
 
 ### Estrategia de testing
 

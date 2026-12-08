@@ -6,7 +6,7 @@
 
 ### Diseño técnico
 
-`list_daily_shortlist` valida API si hace falta, conecta Chrome, llama al caso de uso, traduce errores a `DailyShortlistError` con `message` seguro.
+`list_daily_shortlist` valida API si hace falta, conecta Chrome (`data/chrome-profile`), llama al caso de uso, traduce errores a `DailyShortlistError` con `message` seguro. `first_login()` abre el mismo perfil y termina cuando la persona cierra Chrome tras iniciar sesión a mano (no teclea credenciales). No copiar rutas `.job-helper/`.
 
 ### Estrategia de testing
 
@@ -33,8 +33,8 @@ Presentación (`notebooks/`) y `bootstrap`.
 ### Comprobación de concepto
 
 - **Documento:** README
-  - **Tiene que decir:** `uv run jupyter lab`, orden de celdas, abrir Chrome antes de listar
-  - **Código:** notebook y `list_daily_shortlist`
+  - **Tiene que decir:** `uv run jupyter lab`, orden de celdas, `open_chrome`, celda de primer login, perfil en `data/chrome-profile`
+  - **Código:** notebook, `list_daily_shortlist`, `first_login`
 
 ### Estilo
 
@@ -42,4 +42,4 @@ Ruff sobre el ipynb.
 
 ### Ronda 1
 
-`list_daily_shortlist` y notebook de cuatro celdas.
+`list_daily_shortlist`, `first_login` y notebook de cuatro celdas.

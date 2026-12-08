@@ -8,7 +8,7 @@
 
 ### Fase 2: Implementación
 
-- [ ] **TASK-02:** `list_daily_shortlist` (errores seguros, hilo si hace falta, keep_open en riesgo).
+- [ ] **TASK-02:** `list_daily_shortlist` y `first_login` (errores seguros, hilo si hace falta, keep_open en riesgo; Chrome en `data/chrome-profile`).
   - **Agente:** `code-developer`
   - **Ronda:** 1
 - [ ] **TASK-03:** Notebook de cuatro celdas, sin salidas, README de uso.

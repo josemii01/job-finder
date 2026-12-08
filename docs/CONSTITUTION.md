@@ -12,7 +12,7 @@ Ayuda de búsqueda de empleo para **una sola persona**, en su ordenador. Recoge 
 - Trabajo por **fases** en `docs/`: cada una con `SPEC.md`, `PLAN.md` y `TASKS.md`.
 - Ciclo de implementación en `docs/CICLO.md` (sin issues ni pull requests para el trabajo diario).
 - Chrome dedicado para ver ofertas; login y sesión **a mano** la primera vez.
-- Única fuente de ofertas reales: **LinkedIn**, en la UI de **AI job search** (`/jobs/search-results/`), no la búsqueda clásica. Detalle en las fases 05–06.
+- Única fuente de ofertas reales: **LinkedIn**, en la UI de **AI job search** (`/jobs/search-results/`), no la búsqueda clásica. Detalle en las fases 05, 05b y 06.
 - El `OfferSource` falso de la fase 04 es solo para desarrollar y testear, no un segundo portal.
 - Parsers y reglas propias; inspiración en proyectos públicos solo con **reescritura**, sin copiar código con licencia incompatible (véase principios).
 

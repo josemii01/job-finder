@@ -11,9 +11,9 @@ Observación de UI (diciembre 2026, cuenta logueada, Chrome por CDP): LinkedIn m
 
 ### Requerimientos funcionales
 
-- [ ] **RF-01:** Cada búsqueda de criterios es un paso: texto de consulta (incluidas modalidades pedidas), **un** `geoId` del mapa, y recencia si los criterios la piden. Resultados en `/jobs/search-results/` (no `/jobs/search/`). El `geoId` va siempre en la URL. Tras Enter, LinkedIn deja `?origin=JOBS_HOME_SEARCH_BUTTON` **sin** `keywords`: si se recarga o se construye la URL, hay que poner `keywords` el código.
+- [ ] **RF-01:** `build_search_steps` parte de `criteria.searches` (fase 05b). Cada búsqueda es un paso: texto de consulta (roles y modalidades pedidas), **un** `geoId` del **mapa de esta spec**, y recencia si los criterios la piden. Resultados en `/jobs/search-results/` (no `/jobs/search/` clásico de job-helper). El `geoId` va siempre en la URL. Tras Enter, LinkedIn deja `?origin=JOBS_HOME_SEARCH_BUTTON` **sin** `keywords`: si se recarga o se construye la URL, hay que poner `keywords` el código.
 - [ ] **RF-02:** Una sola caja: `input[placeholder='Describe the job you want']`. No existe `input[aria-label='Search by title, skill, or company']`. No hay caja de ubicación fiable: no escribir ciudad en un campo de sitio. `f_WT` **no filtra**; remoto/híbrido/presencial se escribe en el texto (p. ej. `Python developer remote or hybrid`). Clics permitidos: enviar la búsqueda (Enter) y abrir hasta 30 fichas de oferta de la lista. No perfiles, no login, no candidaturas, no Easy Apply.
-- [ ] **RF-03:** Límites: 3 búsquedas, 30 ofertas abiertas. No reabre vistas / rechazadas / aplicadas. No persiste descripciones aquí (eso es estado de ids).
+- [ ] **RF-03:** Límites: `limits.max_searches` y `limits.max_offers_opened` del YAML (fase 05b), con techo del dominio (`MAX_SEARCHES` / `MAX_OPENED_OFFERS`, hoy 3 y 30). No reabre vistas / rechazadas / aplicadas. No persiste descripciones aquí (eso es estado de ids).
 - [ ] **RF-04:** `detect_risk` por URL, título e iframes visibles: captcha, actividad inusual, sesión cerrada. Ante señal: para, escribe `run-block`, deja Chrome abierto en esa página.
 - [ ] **RF-05:** Implementa el puerto `OfferSource` para cablearlo al caso de uso de la fase 04.
 - [ ] **RF-06:** Cero tarjetas es señal de posible cambio de LinkedIn, no un éxito silencioso. Una búsqueda vacía: aviso `zero_cards` y sigue con las demás. Si **todas** las búsquedas del lote dan 0 tarjetas: el lote falla (no shortlist vacía como si no hubiera ofertas). Tests de dobles/fixtures con ofertas esperadas **fallan** si extraen 0 tarjetas.
@@ -84,3 +84,4 @@ La ubicación en texto libre en la página **no** es fiable; el filtro geográfi
 - `docs/00-constitucion/SPEC.md`
 - `docs/04-shortlist-falsa/SPEC.md`
 - `docs/05-chrome/SPEC.md`
+- `docs/05b-perfil-criterios/SPEC.md` (`searches` y `limits` del YAML)
