@@ -23,6 +23,23 @@ def modality_accepted(modality: str | None, accepted: tuple[str, ...]) -> bool:
     return False
 
 
+def modality_from_location(location: str) -> str | None:
+    folded = fold(location)
+    if not folded:
+        return None
+    if "remoto" in folded or "remote" in folded:
+        return "remote"
+    if "híbrido" in folded or "hibrido" in folded or "hybrid" in folded:
+        return "hybrid"
+    return None
+
+
+def effective_modality(offer_modality: str | None, location: str) -> str | None:
+    if offer_modality and fold(offer_modality):
+        return offer_modality
+    return modality_from_location(location)
+
+
 def location_matches(location: str, accepted_locations: tuple[str, ...]) -> bool:
     folded_location = fold(location)
     if not folded_location:

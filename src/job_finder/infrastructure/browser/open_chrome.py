@@ -33,6 +33,18 @@ def _resolve_chrome_executable() -> str:
     raise FileNotFoundError("Chrome executable not found; set CHROME_EXECUTABLE")
 
 
+def _clear_stale_profile_locks(user_data: Path) -> None:
+    """Drop leftover Chrome singleton files so a new window can start."""
+    for name in ("SingletonLock", "SingletonCookie", "SingletonSocket"):
+        lock = user_data / name
+        if not lock.exists() and not lock.is_symlink():
+            continue
+        try:
+            lock.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
 def _pick_free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.bind(("127.0.0.1", 0))
@@ -44,6 +56,7 @@ def open_chrome(
     project_root: Path | None = None,
     profile_dir: Path | None = None,
     block_until_exit: bool = False,
+    start_url: str = "about:blank",
 ) -> int:
     root = project_root or PROJECT_ROOT
     data = root / "data"
@@ -54,6 +67,7 @@ def open_chrome(
 
     user_data = profile_dir or (data / DEFAULT_PROFILE_DIRNAME)
     user_data.mkdir(parents=True, exist_ok=True)
+    _clear_stale_profile_locks(user_data)
     port = _pick_free_port()
     chrome = _resolve_chrome_executable()
     args = [
@@ -61,7 +75,11 @@ def open_chrome(
         f"--user-data-dir={user_data}",
         "--remote-debugging-address=127.0.0.1",
         f"--remote-debugging-port={port}",
-        "about:blank",
+        "--new-window",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--hide-crash-restore-bubble",
+        start_url,
     ]
     try:
         process = subprocess.Popen(

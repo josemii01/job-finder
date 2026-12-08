@@ -1,10 +1,15 @@
 from decimal import ROUND_HALF_UP, Decimal
 
-from job_finder.domain.modality import is_remote, location_matches, modality_accepted
+from job_finder.domain.modality import (
+    effective_modality,
+    is_remote,
+    location_matches,
+    modality_accepted,
+)
 from job_finder.domain.models import Criteria, FitScore, Offer, Preferences, Weights
 from job_finder.domain.profile_terms import ProfileTerms
 from job_finder.domain.seniority import band_distance, seniority_band
-from job_finder.domain.text_match import in_list
+from job_finder.domain.text_match import contains_term, in_list
 
 
 def nearest_int(value: float) -> int:
@@ -63,15 +68,19 @@ def _stack_score(
     preferences: Preferences,
     profile_terms: ProfileTerms | None,
 ) -> int:
-    required: list[str] = list(preferences.required_technologies)
-    if profile_terms is not None:
-        for term in profile_terms.dominated:
-            if not any(in_list(term, (existing,)) for existing in required):
-                required.append(term)
+    _ = profile_terms
+    required = preferences.required_technologies
     if not required:
         return 100
-    matches = sum(1 for tech in required if in_list(tech, offer.technologies))
+    matches = sum(1 for tech in required if _technology_mentioned(offer, tech))
     return nearest_int(100 * matches / len(required))
+
+
+def _technology_mentioned(offer: Offer, tech: str) -> bool:
+    if in_list(tech, offer.technologies):
+        return True
+    text = f"{offer.title}\n{offer.description}"
+    return contains_term(text, tech)
 
 
 def offer_seniority_band(offer: Offer) -> str | None:
@@ -94,9 +103,10 @@ def _seniority_score(offer: Offer, preferences: Preferences) -> int:
 
 
 def _modality_location_score(offer: Offer, preferences: Preferences) -> int:
-    if not modality_accepted(offer.modality, preferences.accepted_modalities):
+    modality = effective_modality(offer.modality, offer.location)
+    if not modality_accepted(modality, preferences.accepted_modalities):
         return 0
-    remote_ok = is_remote(offer.modality) and any(
+    remote_ok = is_remote(modality) and any(
         is_remote(item) for item in preferences.accepted_modalities
     )
     if remote_ok or location_matches(offer.location, preferences.accepted_locations):

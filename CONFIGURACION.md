@@ -1,0 +1,115 @@
+# Configuración rápida (tu máquina)
+
+Este fichero es una guía local. Lo que ya está hecho en el repo y lo que **solo tú** puedes completar.
+
+## Ya preparado
+
+| Qué | Dónde |
+| --- | --- |
+| Perfil narrativo | `profile.md` (revisa años, empresas y stack) |
+| Criterios formato 05b | `criteria.yaml` (esquema largo; umbral en `limits.fit_threshold`) |
+| Plantilla de entorno | `.env` (claves comentadas; opcional memoria 08) |
+
+Comprobar que el YAML carga:
+
+```text
+cd job-finder
+uv run python -c "from job_finder.infrastructure.storage.criteria import YamlCriteriaSource; from pathlib import Path; print(YamlCriteriaSource(Path('criteria.yaml')).load().limits.fit_threshold)"
+```
+
+Debe imprimir tu umbral (p. ej. `65`) sin error.
+
+## Tú: primer uso con LinkedIn
+
+1. Instalar dependencias:
+
+```text
+uv sync --group dev
+```
+
+2. Abrir Jupyter (opcional pero recomendado):
+
+```text
+uv run jupyter lab
+```
+
+**No** uses `jupyter lab notebooks/daily_shortlist.ipynb`: Jupyter toma `notebooks/` como raíz y el notebook “desaparece”. Si Jupyter ya corre, abre Chrome:
+
+```text
+uv run python scripts/open_lab.py
+```
+
+El paso 2 abre Chrome dedicado en **LinkedIn login**. Si imprime `session already valid`, no abre ventana: pasa directo al listado.
+
+3. **Celda 1:** `bootstrap.check_local_files()`.
+
+4. **Celda 2 — primer login (una vez):** `bootstrap.first_login()`  
+   Inicia sesión en LinkedIn **a mano** en la ventana que abre (`data/chrome-profile/`). Cierra Chrome cuando termines.
+
+5. **Celda 3 (listar):** `bootstrap.list_daily_shortlist()`. Abre Chrome dedicado si no hay uno listo; **no cierres** la ventana hasta que termine la celda.
+
+6. **Celda 4:** muestra el resultado.
+
+Opcional (terminal): `uv run python -m job_finder.infrastructure.browser.open_chrome` si prefieres tener Chrome abierto antes de listar.
+
+Si ves mensaje de `run-block`, LinkedIn detectó riesgo: revisa la página en Chrome y borra `data/run-block` cuando puedas continuar.
+
+### Si la shortlist sale vacía pero «0 ofertas nuevas»
+
+LinkedIn no reabre fichas ya registradas en `data/offer-state.sqlite`. Para **forzar** otra pasada completa (solo si lo necesitas):
+
+```text
+uv run python -c "import sqlite3; c=sqlite3.connect('data/offer-state.sqlite'); c.execute('delete from offer_state'); c.commit(); print('estado de ofertas borrado')"
+```
+
+No borres `chrome-profile/` (perderías la sesión).
+
+### Si Chrome no arranca
+
+En PowerShell (ajusta la ruta):
+
+```text
+$env:CHROME_EXECUTABLE = "C:\Program Files\Google\Chrome\Application\chrome.exe"
+```
+
+## Tú: ajustar búsqueda
+
+Edita `criteria.yaml`:
+
+- **`searches`:** roles y `locations` (solo **España**, **Unión Europea** o **Polonia** en `locations`; una por búsqueda).
+- **`limits.fit_threshold`:** mínimo de puntuación para entrar en la shortlist.
+- **`exclusions`:** palabras, empresas, sectores.
+
+Madrid en preferencias de puntuación está en `preferences.locations`; la búsqueda en LinkedIn usa el geoId de **España**, no Madrid como ciudad en el mapa.
+
+## Opcional: memoria semántica (fase 08)
+
+1. Docker Desktop en marcha.
+
+```text
+docker compose -f deploy/qdrant/docker-compose.yml up -d
+```
+
+2. En `.env`, descomenta y rellena `OPENAI_API_KEY=sk-...`.
+
+3. **Antes** de Jupyter o de listar, carga el `.env` en PowerShell:
+
+```powershell
+Get-Content .env | ForEach-Object {
+  if ($_ -match '^\s*([^#][^=]*)=(.*)$') {
+    Set-Item -Path "Env:$($matches[1].Trim())" -Value $matches[2].Trim()
+  }
+}
+```
+
+4. Tras listar, vectores en Qdrant local. Purge a 30 días:
+
+```text
+uv run python -c "from job_finder import bootstrap; print(bootstrap.purge_old_offers())"
+```
+
+Sin `OPENAI_API_KEY` la shortlist funciona igual; no hace falta este bloque.
+
+## Privacidad
+
+Ver [docs/DATOS.md](docs/DATOS.md).

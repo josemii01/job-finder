@@ -112,9 +112,8 @@ class ChromeSession:
         return self._page
 
     def close(self) -> None:
+        """Disconnect Playwright only; Chrome and chrome-port stay for the next run."""
         try:
             self._browser.close()
         finally:
             self._playwright.stop()
-            if self._port_path.is_file():
-                self._port_path.unlink()

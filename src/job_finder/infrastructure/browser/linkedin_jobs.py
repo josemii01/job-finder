@@ -29,6 +29,7 @@ from job_finder.shared.errors import validation_error
 
 JOBS_HOME_URL = "https://www.linkedin.com/jobs/"
 _CARD_SELECTOR = 'div[role="button"][componentkey^="job-card-component-ref-"]'
+_NAV_TIMEOUT_MS = 60_000
 
 
 class LinkedInJobSearch:
@@ -88,12 +89,12 @@ class LinkedInJobSearch:
         self._observe_risk()
         self._submit_ai_search(plan)
         self._observe_risk()
-        html = self._page.content()
-        cards = extract_job_cards(html)
+        cards = self._extract_visible_cards()
         if not cards:
             return 0, budget
         self._scroll_results()
         self._observe_risk()
+        cards = self._extract_visible_cards()
         for card in cards:
             if not can_open_offer(budget, max_offers_opened=self._max_offers):
                 break
@@ -111,12 +112,13 @@ class LinkedInJobSearch:
         return len(cards), budget
 
     def _submit_ai_search(self, plan: SearchPlan) -> None:
-        self._page.goto(JOBS_HOME_URL)
+        self._goto(JOBS_HOME_URL)
         self._sleep(0.2)
         self._observe_risk()
         box = self._page.locator(AI_JOB_SEARCH_INPUT)
-        box.fill(plan.query_text)
+        box.fill(plan.query_text, timeout=_NAV_TIMEOUT_MS)
         box.press("Enter")
+        self._wait_for_search_results_route()
         self._sleep(0.2)
         fixed = ensure_keywords_in_url(
             self._page.url,
@@ -124,17 +126,44 @@ class LinkedInJobSearch:
             geo_id=plan.geo_id,
         )
         if fixed != self._page.url:
-            self._page.goto(fixed)
+            self._goto(fixed)
             self._sleep(0.2)
         elif plan.geo_id not in self._page.url:
-            self._page.goto(
-                search_results_url(keywords=plan.keywords, geo_id=plan.geo_id)
-            )
+            self._goto(search_results_url(keywords=plan.keywords, geo_id=plan.geo_id))
             self._sleep(0.2)
+
+    def _goto(self, url: str) -> None:
+        self._page.goto(
+            url,
+            timeout=_NAV_TIMEOUT_MS,
+            wait_until="domcontentloaded",
+        )
+
+    def _wait_for_search_results_route(self) -> None:
+        wait_url = getattr(self._page, "wait_for_url", None)
+        if not callable(wait_url):
+            return
+        try:
+            wait_url("**/jobs/search-results/**", timeout=_NAV_TIMEOUT_MS)
+        except Exception:
+            return
 
     def _scroll_results(self) -> None:
         self._page.mouse.wheel(0, 800)
         self._sleep(0.2)
+
+    def _extract_visible_cards(self) -> tuple[JobCard, ...]:
+        locator = self._page.locator(
+            'div[componentkey^="job-card-component-ref-"]'
+        ).first
+        try:
+            locator.wait_for(timeout=15_000, state="attached")
+        except Exception:
+            pass
+        wait = getattr(self._page, "wait_for_timeout", None)
+        if callable(wait):
+            wait(500)
+        return extract_job_cards(self._page.content())
 
     def _open_card(self, card: JobCard) -> Offer | None:
         self._observe_risk()
@@ -166,7 +195,7 @@ class LinkedInJobSearch:
             self._run_brake.engage(reason=_risk_message(signal))
 
     def _visible_iframe_srcs(self) -> tuple[str, ...]:
-        frames = getattr(self._page, "frames", lambda: [])()
+        frames = _page_frames(self._page)
         srcs: list[str] = []
         for frame in frames:
             url = getattr(frame, "url", "")
@@ -184,3 +213,10 @@ def _page_title(page: Any) -> str:
     if callable(title):
         return str(title())
     return str(title)
+
+
+def _page_frames(page: Any) -> list[Any]:
+    frames = getattr(page, "frames", ())
+    if callable(frames):
+        return list(frames())
+    return list(frames)

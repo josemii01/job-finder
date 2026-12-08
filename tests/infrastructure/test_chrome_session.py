@@ -38,7 +38,7 @@ def test_connect_uses_localhost_port_and_page(tmp_path: Path) -> None:
     )
     assert session.page is browser.contexts[0].pages[0]
     session.close()
-    assert not (data / "chrome-port").exists()
+    assert (data / "chrome-port").read_text(encoding="utf-8") == "9333"
 
 
 def test_automation_detected_rejects_session(tmp_path: Path) -> None:

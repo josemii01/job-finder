@@ -20,3 +20,24 @@ def test_no_risk_on_normal_jobs_page() -> None:
         iframe_srcs=(),
     )
     assert signal is None
+
+
+def test_no_risk_on_feed_with_invisible_recaptcha_iframe() -> None:
+    signal = detect_risk(
+        url="https://www.linkedin.com/feed/",
+        title="Feed | LinkedIn",
+        iframe_srcs=(
+            "https://www.google.com/recaptcha/enterprise/anchor?size=invisible",
+        ),
+    )
+    assert signal is None
+
+
+def test_risk_on_linkedin_checkpoint_iframe() -> None:
+    signal = detect_risk(
+        url="https://www.linkedin.com/feed/",
+        title="Feed | LinkedIn",
+        iframe_srcs=("https://www.linkedin.com/checkpoint/challenge/iframe.html",),
+    )
+    assert signal is not None
+    assert signal.kind is RiskKind.CAPTCHA

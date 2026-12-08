@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -65,20 +67,33 @@ def list_daily_shortlist(
                 raise
             except DomainError as inner:
                 raise _domain_to_daily(inner) from inner
-            except Exception:
-                raise DailyShortlistError(TECHNICAL_ERROR_MESSAGE) from None
+            except Exception as inner:
+                raise _to_daily_or_technical(inner) from None
         else:
-            raise DailyShortlistError(TECHNICAL_ERROR_MESSAGE) from None
-    return _to_view(shortlist)
+            raise _to_daily_or_technical(exc) from None
+    return _to_view(shortlist, root)
 
 
 def _run_with_optional_thread(root: Path) -> Shortlist:
     try:
         return _run_shortlist(root)
+    except DailyShortlistError:
+        raise
+    except DomainError:
+        raise
     except Exception as exc:
         if _should_retry_in_thread(exc):
             return _run_in_thread(root)
         raise
+
+
+def _to_daily_or_technical(exc: BaseException) -> DailyShortlistError:
+    if _is_playwright_timeout(exc):
+        return DailyShortlistError(
+            "LinkedIn did not respond in time: keep Chrome open and retry, "
+            "or check your connection."
+        )
+    return DailyShortlistError(TECHNICAL_ERROR_MESSAGE)
 
 
 def _run_in_thread(root: Path) -> Shortlist:
@@ -89,8 +104,11 @@ def _run_in_thread(root: Path) -> Shortlist:
 
 def _run_shortlist(root: Path) -> Shortlist:
     from job_finder.bootstrap.ai_settings import load_ai_settings_from_environ
+    from job_finder.bootstrap.ensure_chrome import ensure_chrome_open
     from job_finder.bootstrap.linkedin_shortlist import create_linkedin_shortlist_runner
     from job_finder.bootstrap.semantic_memory import try_create_semantic_memory
+
+    ensure_chrome_open(root)
 
     memory = None
     settings = load_ai_settings_from_environ()
@@ -102,9 +120,14 @@ def _run_shortlist(root: Path) -> Shortlist:
 
 
 def _should_retry_in_thread(exc: BaseException) -> bool:
-    text = str(exc).casefold()
+    text = f"{type(exc).__name__} {exc}".casefold()
     needles = ("asyncio", "cannot run", "sync api inside")
     return any(needle in text for needle in needles)
+
+
+def _is_playwright_timeout(exc: BaseException) -> bool:
+    name = type(exc).__name__
+    return name == "TimeoutError" and "playwright" in type(exc).__module__.casefold()
 
 
 def _domain_to_daily(exc: DomainError) -> DailyShortlistError:
@@ -115,8 +138,8 @@ def _domain_to_daily(exc: DomainError) -> DailyShortlistError:
         )
     if exc.code == "session.login_required":
         return DailyShortlistError(
-            "first LinkedIn login required: run the first-login step, "
-            "then open Chrome with open_chrome before listing."
+            "first LinkedIn login required: run the first-login step "
+            "(step 2), sign in in the Chrome window, then list again."
         )
     if exc.code == "session.automation_detected":
         return DailyShortlistError(exc.message)
@@ -127,7 +150,7 @@ def _domain_to_daily(exc: DomainError) -> DailyShortlistError:
     return DailyShortlistError(exc.message)
 
 
-def _to_view(shortlist: Shortlist) -> DailyShortlistView:
+def _to_view(shortlist: Shortlist, project_root: Path) -> DailyShortlistView:
     items: list[ShortlistItemView] = []
     for scored in shortlist.items:
         score = scored.score
@@ -148,5 +171,56 @@ def _to_view(shortlist: Shortlist) -> DailyShortlistView:
                 signals=(),
             )
         )
-    message = "" if items else "sin ofertas hoy"
+    message = "" if items else _empty_shortlist_message(project_root)
     return DailyShortlistView(items=tuple(items), message=message)
+
+
+def _empty_shortlist_message(project_root: Path) -> str:
+    run_line = _last_run_log_line(project_root)
+    threshold = _fit_threshold(project_root)
+    if run_line is None:
+        return "sin ofertas hoy"
+    collected = int(run_line.get("offers_collected", 0))
+    if collected == 0:
+        return (
+            "sin ofertas hoy (0 ofertas nuevas abiertas; las ya vistas no se "
+            "repite. Borra data/offer-state.sqlite solo si quieres forzar "
+            "revisión desde cero.)"
+        )
+    if threshold is not None:
+        return (
+            f"sin ofertas hoy ({collected} ofertas revisadas en esta pasada, "
+            f"ninguna con puntuación ≥ {threshold})"
+        )
+    return f"sin ofertas hoy ({collected} ofertas revisadas en esta pasada)"
+
+
+def _last_run_log_line(project_root: Path) -> dict[str, object] | None:
+    path = project_root / "data" / "runs.jsonl"
+    if not path.is_file():
+        return None
+    last = ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if stripped:
+            last = stripped
+    if not last:
+        return None
+    try:
+        payload = json.loads(last)
+    except json.JSONDecodeError:
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def _fit_threshold(project_root: Path) -> int | None:
+    criteria_path = project_root / "criteria.yaml"
+    if not criteria_path.is_file():
+        return None
+    match = re.search(
+        r"fit_threshold:\s*(\d+)",
+        criteria_path.read_text(encoding="utf-8"),
+    )
+    if not match:
+        return None
+    return int(match.group(1))

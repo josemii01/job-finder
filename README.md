@@ -45,13 +45,13 @@ Abrir Chrome con depuración remota en `127.0.0.1` y guardar el puerto en `data/
 uv run python -m job_finder.infrastructure.browser.open_chrome
 ```
 
-Desde Python, `ChromeSession.connect()` lee ese puerto y se enlaza por CDP. `close()` suelta Playwright y borra `data/chrome-port`; **no** mata el proceso de Chrome. La política de sesión rechaza automatización (`navigator.webdriver`) y, sin cookie `li_at`, pide iniciar sesión a mano en esa ventana (sin teclear credenciales desde el código).
+Desde Python, `ChromeSession.connect()` lee ese puerto y se enlaza por CDP. `close()` solo suelta Playwright; **no** mata Chrome ni borra `data/chrome-port` (así el listado puede reconectar). La política de sesión rechaza automatización (`navigator.webdriver`) y, sin cookie `li_at`, pide iniciar sesión a mano en esa ventana (sin teclear credenciales desde el código).
 
 Si Chrome no arranca, no quedará `data/chrome-port`. Puedes fijar la ruta del ejecutable con la variable de entorno `CHROME_EXECUTABLE`.
 
 ## Recolección LinkedIn (fase 06)
 
-Requisitos: Chrome abierto (`open_chrome`), sesión con `li_at`, `criteria.yaml` con `searches` y ubicaciones del **mapa geoId** (Unión Europea, España, Polonia — no Madrid/Barcelona en la UI actual). Sin `f_WT`; remoto/híbrido va en el texto de la caja **AI job search** (`Describe the job you want`). Resultados en `/jobs/search-results/` con `keywords` y `geoId` en la URL.
+Requisitos: Chrome dedicado con CDP (el notebook lo abre con `ensure_chrome_open` / `list_daily_shortlist`, o manualmente con `open_chrome`), sesión con `li_at`, `criteria.yaml` con `searches` y ubicaciones del **mapa geoId** (Unión Europea, España, Polonia — no Madrid/Barcelona en la UI actual). Sin `f_WT`; remoto/híbrido va en el texto de la caja **AI job search** (`Describe the job you want`). Resultados en `/jobs/search-results/` con `keywords` y `geoId` en la URL.
 
 - Límites: `limits.max_searches` / `limits.max_offers_opened` del YAML, con techo 3 búsquedas y 30 fichas abiertas.
 - Clics permitidos: enviar búsqueda (Enter) y abrir fichas de oferta. Sin perfiles, Easy Apply ni login automático.
@@ -81,8 +81,8 @@ Orden de celdas:
 
 1. Comprobar `profile.md` y `criteria.yaml`.
 2. **Primer login:** `bootstrap.first_login()` — Chrome en `data/chrome-profile/`, sesión a mano, cerrar ventana al terminar.
-3. En terminal: `uv run python -m job_finder.infrastructure.browser.open_chrome` y dejar Chrome abierto.
-4. `bootstrap.list_daily_shortlist()` y celda de resultado (subnotas, total; vacío → “sin ofertas hoy”).
+3. `bootstrap.list_daily_shortlist()` (abre Chrome dedicado si hace falta; no cerrar la ventana hasta que termine).
+4. Celda de resultado (subnotas, total; vacío → “sin ofertas hoy”).
 
 Errores de negocio muestran un mensaje claro; errores técnicos un texto genérico sin trazas ni secretos. El notebook versionado no incluye salidas de ejecución.
 
@@ -115,6 +115,10 @@ El perfil no se toca en el purge. Errores de API no muestran la clave en el mens
 ## Datos personales (fase 09, opcional)
 
 Registro de tratamiento en [docs/DATOS.md](docs/DATOS.md): responsable, ficheros locales, qué se envía a OpenAI solo si activas la fase 08, plazos y limitaciones (sin certificación legal ni DPIA formal en el repo).
+
+## Listado real (fase 10)
+
+Correcciones para usar LinkedIn en vivo desde el notebook: `ensure_chrome_open` dentro de `list_daily_shortlist`, selectores en español, extracción de tarjetas y puntuación con título/ubicación, mensajes cuando la shortlist queda vacía. Detalle: [docs/10-correcciones-listado-real/SPEC.md](docs/10-correcciones-listado-real/SPEC.md). Guía local: [CONFIGURACION.md](CONFIGURACION.md).
 
 ## Verificación
 

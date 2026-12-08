@@ -56,3 +56,24 @@ def test_open_chrome_writes_localhost_port(tmp_path: Path) -> None:
     )
     assert any("9222" in arg for arg in args)
     assert args[-1] == "about:blank"
+    assert "--new-window" in args
+
+
+def test_open_chrome_can_start_on_linkedin_login(tmp_path: Path) -> None:
+    data = tmp_path / "data"
+    data.mkdir()
+    with patch(
+        "job_finder.infrastructure.browser.open_chrome._resolve_chrome_executable",
+        return_value="chrome",
+    ):
+        popen = MagicMock()
+        with patch(
+            "job_finder.infrastructure.browser.open_chrome.subprocess.Popen",
+            popen,
+        ):
+            open_chrome(
+                project_root=tmp_path,
+                profile_dir=data / "chrome-profile",
+                start_url="https://www.linkedin.com/login",
+            )
+    assert popen.call_args[0][0][-1] == "https://www.linkedin.com/login"

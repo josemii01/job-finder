@@ -5,7 +5,12 @@ from urllib.parse import parse_qs, urlencode, urlparse
 from job_finder.domain.models import Criteria, DomainModel, SearchStep
 from job_finder.shared.errors import validation_error
 
-AI_JOB_SEARCH_INPUT = "input[placeholder='Describe the job you want']"
+# AI job search box (locale varies; LinkedIn UI Dec 2026).
+AI_JOB_SEARCH_INPUT = (
+    "input[placeholder='Describe the job you want'], "
+    "input[placeholder*='Describe el empleo'], "
+    "input[placeholder*='Describe the job']"
+)
 SEARCH_RESULTS_PATH = "/jobs/search-results/"
 
 _GEO_ID_BY_NAME: dict[str, str] = {

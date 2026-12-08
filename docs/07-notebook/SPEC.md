@@ -9,7 +9,7 @@
 
 ### Requerimientos funcionales
 
-- [x] **RF-01:** Notebook con cuatro pasos en orden: comprobar `profile.md` y `criteria.yaml` (esquema de la fase 05b); **primer login** a mano si la política de sesión lo pide (`bootstrap.first_login`, Chrome en `data/chrome-profile/`, sin teclear credenciales); listar (Chrome ya abierto con `open_chrome`); mostrar shortlist o vacío (subnotas, total y señales).
+- [x] **RF-01:** Notebook con cuatro pasos en orden: comprobar `profile.md` y `criteria.yaml` (esquema de la fase 05b); **primer login** a mano si la política de sesión lo pide (`bootstrap.first_login`, Chrome en `data/chrome-profile/`, sin teclear credenciales); listar (`bootstrap.list_daily_shortlist`, Chrome dedicado vía `ensure_chrome_open` si hace falta — fase 10); mostrar shortlist o vacío (subnotas, total y señales; mensaje vacío con ofertas revisadas y umbral — fase 10).
 - [x] **RF-02:** Las celdas solo llaman a `bootstrap`. No importan dominio ni infraestructura.
 - [x] **RF-03:** Errores de negocio: mensaje. Errores técnicos: texto genérico, sin traza ni secretos.
 - [x] **RF-04:** El notebook se guarda sin salidas (sin títulos, empresas ni URLs en git).

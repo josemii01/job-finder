@@ -16,7 +16,10 @@ class FakeLocator:
     def __init__(self, page: "FakePage") -> None:
         self._page = page
 
-    def fill(self, _text: str) -> None:
+    def fill(self, _text: str, **_: object) -> None:
+        return None
+
+    def wait_for(self, **_: object) -> None:
         return None
 
     def press(self, _key: str) -> None:
@@ -56,12 +59,19 @@ class FakePage:
     def title(self) -> str:
         return self._title
 
-    def goto(self, url: str) -> None:
+    def goto(self, url: str, **_: object) -> None:
         self.url = url
         self._detail_mode = False
 
     def locator(self, _selector: str) -> FakeLocator:
-        return FakeLocator(self)
+        chain = FakeLocator(self)
+
+        class _First:
+            def wait_for(self, **kwargs: object) -> None:
+                chain.wait_for(**kwargs)
+
+        chain.first = _First()  # type: ignore[attr-defined]
+        return chain
 
     def content(self) -> str:
         if self._detail_mode:
@@ -70,6 +80,12 @@ class FakePage:
 
     def frames(self) -> list:
         return []
+
+    def wait_for_timeout(self, _ms: int) -> None:
+        return None
+
+    def wait_for_url(self, _pattern: str, **_: object) -> None:
+        return None
 
 
 class FakeStateStore:
@@ -144,7 +160,7 @@ def test_search_and_open_caps_from_limits(tmp_path: Path) -> None:
     searches_run = {"count": 0}
     original_goto = page.goto
 
-    def counting_goto(url: str) -> None:
+    def counting_goto(url: str, **_: object) -> None:
         if "/jobs/" in url:
             searches_run["count"] += 1
         original_goto(url)

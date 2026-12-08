@@ -23,10 +23,12 @@ class _JobCardParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attr_map = {key: (value or "") for key, value in attrs}
-        if tag == "div" and attr_map.get("role") == "button":
+        if tag == "div":
             componentkey = attr_map.get("componentkey", "")
             if componentkey.startswith(_JOB_CARD_KEY_PREFIX):
                 offer_id = componentkey.removeprefix(_JOB_CARD_KEY_PREFIX)
+                if self._active is not None and self._active["id"] == offer_id:
+                    return
                 self._active = {
                     "id": offer_id,
                     "title": attr_map.get("aria-label", "").strip(),
@@ -71,6 +73,9 @@ class _JobCardParser(HTMLParser):
             return
         text = data.strip()
         if not text:
+            return
+        if not self._active["title"] and self._depth > 1:
+            self._active["title"] = text
             return
         if not self._active["company"] and self._depth > 1:
             if not self._active["location"] and "," in text:

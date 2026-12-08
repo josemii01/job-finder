@@ -13,6 +13,7 @@ def test_bootstrap_facade_exports() -> None:
     assert hasattr(bootstrap, "list_daily_shortlist")
     assert hasattr(bootstrap, "first_login")
     assert hasattr(bootstrap, "check_local_files")
+    assert hasattr(bootstrap, "ensure_chrome_open")
     assert hasattr(bootstrap, "DailyShortlistError")
     assert hasattr(bootstrap, "DailyShortlistView")
     assert hasattr(bootstrap, "purge_old_offers")

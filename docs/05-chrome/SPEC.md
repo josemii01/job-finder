@@ -12,10 +12,10 @@ Observación de UI (diciembre 2026, cuenta logueada, Chrome por CDP): LinkedIn u
 ### Requerimientos funcionales
 
 - [x] **RF-01:** Un script abre Chrome con perfil dedicado, `about:blank` y `--remote-debugging-port` en `127.0.0.1`. Escribe el puerto en `data/chrome-port`. No cierra Chrome.
-- [x] **RF-02:** `ChromeSession.connect()` lee ese puerto y conecta por CDP. No arranca Chrome. `close()` suelta Playwright y borra el fichero de puerto; no mata Chrome.
+- [x] **RF-02:** `ChromeSession.connect()` lee ese puerto y conecta por CDP. No arranca Chrome. `close()` solo suelta Playwright; **no** borra `data/chrome-port` (fase 10: permite reconectar sin arrancar un segundo Chrome). No mata el proceso de Chrome.
 - [x] **RF-03:** El primer login es a mano. Sesión detectada por cookie `li_at`. El código no teclea credenciales.
 - [x] **RF-04:** `extract_job_cards` y `extract_offer_detail` sacan id, título, empresa, ubicación, descripción y señales desde HTML. **No** por clases CSS (hashes que cambian). Anclas estables observadas:
-  - tarjetas: `div[role=button][componentkey^="job-card-component-ref-<id>"]`
+  - tarjetas: `componentkey^="job-card-component-ref-<id>"` (fase 10: no exige `role="button"` en el mismo nodo; ver DOM actual en ES)
   - descripción: `data-testid="expandable-text-box"`
   - ficha de empresa: `componentkey^="JobDetails_AboutTheCompany_"`
   - `aria-label` y `href` `/jobs/view/<id>`

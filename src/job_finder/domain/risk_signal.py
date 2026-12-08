@@ -45,7 +45,18 @@ def detect_risk(
         if needle in title_lower:
             return RiskSignal(kind=kind, detail=kind.value)
     for src in iframe_srcs:
-        src_lower = src.casefold()
-        if "captcha" in src_lower or "challenge" in src_lower:
+        if _iframe_indicates_risk(src):
             return RiskSignal(kind=RiskKind.CAPTCHA, detail=RiskKind.CAPTCHA.value)
     return None
+
+
+def _iframe_indicates_risk(src: str) -> bool:
+    """Ignore invisible Google reCAPTCHA embeds on normal LinkedIn pages."""
+    src_lower = src.casefold()
+    if "google.com/recaptcha" in src_lower:
+        return False
+    if "linkedin.com" in src_lower:
+        return any(
+            marker in src_lower for marker in ("checkpoint", "challenge", "/captcha")
+        )
+    return "captcha" in src_lower or "challenge" in src_lower
