@@ -19,6 +19,6 @@ Se trabaja **una fase cada vez**, en este orden. Tras Chrome (05) va **05b** (pe
 | 07 | [07-notebook](07-notebook/) | Notebook de cuatro celdas |
 | 07b | [07b-bootstrap-notebook](07b-bootstrap-notebook/) | Fachada `job_finder.bootstrap` para el notebook |
 | 08 | [08-memoria](08-memoria/) | Mem0 / Qdrant (opcional) |
-| 09 | [09-datos-personales](09-datos-personales/) | Qué se guarda y plazos (opcional) |
+| 09 | [09-datos-personales](09-datos-personales/) | Registro de tratamiento en [DATOS.md](DATOS.md) (opcional) |
 
 En cada carpeta: `SPEC.md`, `PLAN.md`, `TASKS.md`. Las casillas se marcan en el `TASKS.md` de esa fase.
