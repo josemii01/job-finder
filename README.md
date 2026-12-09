@@ -134,6 +134,10 @@ Depende de la 11 (`id` y `url` en la vista). `bootstrap.open_offer(url)` abre la
 
 El paso 5 lista ids y solo marca ofertas que pongas en `decisions`. El Markdown exportado incluye ubicación, subnotas, señales e id además de título, empresa, total y URL. Spec: [docs/13-decisiones-manuales-y-export-rico/SPEC.md](docs/13-decisiones-manuales-y-export-rico/SPEC.md).
 
+## Documentos de candidatura (fase 14)
+
+Tras listar: snapshots en `data/offer-snapshots/` y generación local de `cover-letter.md` y `cv.md` por oferta a partir de plantillas en la raíz, con **Qwen3.5-9B** en **llama.cpp** (API HTTP local; el `.gguf` no lo abre el paquete). Fachada: `bootstrap.generate_cover_letter(offer_id)` y `bootstrap.generate_personalized_cv(offer_id)`. Spec: [docs/14-documentos-candidatura/SPEC.md](docs/14-documentos-candidatura/SPEC.md).
+
 ## Verificación
 
 ```text

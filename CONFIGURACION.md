@@ -96,15 +96,7 @@ docker compose -f deploy/qdrant/docker-compose.yml up -d
 
 2. En `.env`, descomenta y rellena `OPENAI_API_KEY=sk-...`.
 
-3. **Antes** de Jupyter o de listar, carga el `.env` en PowerShell:
-
-```powershell
-Get-Content .env | ForEach-Object {
-  if ($_ -match '^\s*([^#][^=]*)=(.*)$') {
-    Set-Item -Path "Env:$($matches[1].Trim())" -Value $matches[2].Trim()
-  }
-}
-```
+3. Con la celda 1 del notebook (`from job_finder import bootstrap`) el `.env` se carga solo. Si arrancas scripts sin importar bootstrap, puedes cargarlo a mano en PowerShell con el mismo patrón que antes o usar `from job_finder import bootstrap` una vez.
 
 4. Tras listar, vectores en Qdrant local. Purge a 30 días:
 
@@ -113,6 +105,54 @@ uv run python -c "from job_finder import bootstrap; print(bootstrap.purge_old_of
 ```
 
 Sin `OPENAI_API_KEY` la shortlist funciona igual; no hace falta este bloque.
+
+## Opcional: carta y CV con IA local (fase 14)
+
+Genera `data/applications/{id}/cover-letter.md` y `cv.md` desde plantillas en la raíz. **No** envía candidaturas ni escribe en LinkedIn.
+
+1. Copia plantillas:
+
+```text
+copy cover-letter.example.md cover-letter.md
+copy cv.example.md cv.md
+```
+
+2. Arranca **llama-server** (llama.cpp) en una terminal aparte y déjala abierta. El paquete **no** abre el `.gguf`; solo llama por HTTP. Ejemplo con tu **Qwen3.5-9B Q4_K_M** en este equipo (ajusta la ruta a `llama-server.exe` si no está en el PATH):
+
+```powershell
+$gguf = "C:\Users\Jose Miguel\Documents\IA\Modelos\HuggingFace\hub\models--axteam--Qwen3.5-9B-GGUF\snapshots\557d48d08797c03394db2877c14a76d094def3ed\Qwen3.5-9B-Q4_K_M.gguf"
+llama-server.exe -m $gguf --host 127.0.0.1 --port 8080
+```
+
+Puerto típico **8080**. Si usas LM Studio u otro servidor, copia la URL base que exponga (suele acabar en `/v1`).
+
+3. En `.env` (separado de la fase 08; copia desde `.env.example`):
+
+```text
+LOCAL_LLM_BASE_URL=http://127.0.0.1:8080/v1
+LOCAL_LLM_MODEL=qwen3.5-9b
+LOCAL_LLM_TIMEOUT_S=600
+```
+
+Al hacer `from job_finder import bootstrap` (celda 1 del notebook), se cargan las variables del `.env` **sin pisar** las que ya tengas en el sistema. Ajusta `LOCAL_LLM_MODEL` al **id** real que devuelve tu servidor (paso 4).
+
+**Qwen3 / Qwen3.5 en llama.cpp:** con el modo “thinking” activo la API puede devolver `content` vacío y solo texto en `reasoning_content`. `job-finder` envía `enable_thinking: false` en cada petición; si aun así ves “empty response”, actualiza `llama-server`.
+
+4. Comprobar que responde (servidor en marcha; basta importar bootstrap para leer `.env`):
+
+```text
+uv run --system-certs python -c "from job_finder import bootstrap; import os; from openai import OpenAI; c=OpenAI(base_url=os.environ['LOCAL_LLM_BASE_URL'], api_key='local'); print(c.models.list())"
+```
+
+Copia el `id` del modelo a `LOCAL_LLM_MODEL` en `.env` si no coincide con `qwen3.5-9b`. Prueba chat:
+
+```text
+uv run --system-certs python -c "from job_finder import bootstrap; import os; from openai import OpenAI; c=OpenAI(base_url=os.environ['LOCAL_LLM_BASE_URL'], api_key='local'); r=c.chat.completions.create(model=os.environ['LOCAL_LLM_MODEL'], messages=[{'role':'user','content':'Di hola en una linea'}]); print(r.choices[0].message.content)"
+```
+
+5. En el notebook: listar (paso 3) → snapshots en `data/offer-snapshots/` → paso 7: `generate_documents = True` y ejecutar (genera para el primer `offer_id` de la shortlist).
+
+Sin `LOCAL_LLM_*` el listado diario sigue igual; solo fallan las funciones de generación.
 
 ## Privacidad
 

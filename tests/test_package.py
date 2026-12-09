@@ -20,6 +20,8 @@ def test_bootstrap_facade_exports() -> None:
     assert hasattr(bootstrap, "mark_offer")
     assert hasattr(bootstrap, "open_offer")
     assert hasattr(bootstrap, "export_daily_shortlist")
+    assert hasattr(bootstrap, "generate_cover_letter")
+    assert hasattr(bootstrap, "generate_personalized_cv")
 
 
 def test_package_imports() -> None:

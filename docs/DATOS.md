@@ -17,11 +17,15 @@ La base del tratamiento (interés legítimo, consentimiento, etc.) la valoras t�
 | Dato / categoría | Dónde vive | En git |
 | --- | --- | --- |
 | Perfil narrativo (CV resumido, stack, preferencias) | `profile.md` en la raíz del proyecto | No |
+| Plantillas de carta y CV (fase 14) | `cover-letter.md`, `cv.md` (ejemplos versionados: `*.example.md`) | No |
 | Criterios de búsqueda y rúbrica | `criteria.yaml` | No |
 | Claves y opciones (p. ej. OpenAI) | `.env` (plantilla: `.env.example`) | No |
 | Estado de ofertas vistas (id, estado, fecha UTC) | `data/offer-state.sqlite` | No (`data/`) |
 | Log de pasadas (conteos, sin secretos) | `data/runs.jsonl` | No |
 | Shortlist exportada (título, empresa, ubicación, puntuación, id, decisión, subnotas, señales, URL) | `data/shortlist-YYYY-MM-DD.md` (fases 12–13; decisión desde `offer-state.sqlite`) | No (`data/`) |
+| Snapshots de ofertas en shortlist (título, empresa, ubicación, descripción, url) | `data/offer-snapshots/{id}.json` (fase 14) | No (`data/`) |
+| Carta y CV generados para revisar | `data/applications/{id}/cover-letter.md`, `cv.md` (fase 14) | No (`data/`) |
+| Configuración LLM local (fase 14; no la fase 08) | `.env`: `LOCAL_LLM_BASE_URL`, `LOCAL_LLM_MODEL` | No |
 | Señal de freno manual | `data/run-block` | No |
 | Puerto CDP de Chrome | `data/chrome-port` | No |
 | Perfil y cookies de Chrome para LinkedIn | `data/chrome-profile/` | No |
@@ -50,6 +54,14 @@ Al abrir fichas, el HTML de LinkedIn puede mostrar nombres de reclutadores o equ
 ### Sin fase 08 (sin `OPENAI_API_KEY`)
 
 El flujo diario (shortlist, sqlite, logs, Chrome local) **no** envía el texto de `profile.md` ni ofertas a APIs de embeddings. Sigue habiendo uso de **LinkedIn** en el navegador con tu sesión.
+
+### Con fase 14 (carta y CV con LLM local)
+
+Si defines `LOCAL_LLM_BASE_URL` y `LOCAL_LLM_MODEL` y llamas a `bootstrap.generate_cover_letter` o `bootstrap.generate_personalized_cv`, el proceso envía por HTTP **solo a tu servidor local** (p. ej. llama.cpp en `127.0.0.1`):
+
+- el texto de `cover-letter.md` o `cv.md`, `profile.md` y el snapshot de la oferta (incluida la **descripción** guardada en `data/offer-snapshots/{id}.json`).
+
+**No** usa `OPENAI_API_KEY` de la fase 08 para carta/CV. El listado diario guarda snapshots en disco pero **no** llama al LLM hasta que ejecutes la generación. Revisa siempre los Markdown generados antes de enviarlos.
 
 ### Con fase 08 activa (memoria semántica)
 
