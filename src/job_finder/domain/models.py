@@ -113,3 +113,12 @@ class ScoredOffer(DomainModel):
 
 class Shortlist(DomainModel):
     items: tuple[ScoredOffer, ...] = ()
+
+
+class OfferSnapshot(DomainModel):
+    id: str
+    title: str
+    company: str = ""
+    location: str = ""
+    description: str = ""
+    url: str = ""

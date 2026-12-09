@@ -41,7 +41,7 @@ En `.agents/skills/`:
 - `setup-sandbox`, `expand-sandbox` — sandbox local
 - `commit-changes`, `launch-push` — git **solo** si la persona lo pide; sin `Closes #`; ver ramas en `docs/CICLO.md`
 
-En OpenCode hay un `/comando` por skill en `.opencode/commands/`.
+En OpenCode hay un `/comando` por skill en `.opencode/commands/` (p. ej. `/repo-map`).
 
 ## Documentos
 

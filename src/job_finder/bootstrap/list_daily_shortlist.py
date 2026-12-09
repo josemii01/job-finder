@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
+from job_finder.bootstrap.shortlist_snapshots import save_shortlist_snapshots
 from job_finder.domain.models import Shortlist
 from job_finder.shared.errors import DomainError
 from job_finder.shared.project_paths import PROJECT_ROOT
@@ -75,6 +76,7 @@ def list_daily_shortlist(
                 raise _to_daily_or_technical(inner) from None
         else:
             raise _to_daily_or_technical(exc) from None
+    save_shortlist_snapshots(shortlist, root)
     return _to_view(shortlist, root)
 
 

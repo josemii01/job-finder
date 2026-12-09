@@ -17,10 +17,10 @@ AUTO_MARK_PATTERN = re.compile(
 )
 
 
-def test_notebook_has_six_code_cells_without_outputs() -> None:
+def test_notebook_has_seven_code_cells_without_outputs() -> None:
     data = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
     code_cells = [c for c in data["cells"] if c["cell_type"] == "code"]
-    assert len(code_cells) == 6
+    assert len(code_cells) == 7
     all_source = ""
     for cell in code_cells:
         assert cell.get("outputs") == []
@@ -38,4 +38,6 @@ def test_notebook_has_six_code_cells_without_outputs() -> None:
     assert not AUTO_MARK_PATTERN.search(all_source)
     assert "bootstrap.export_daily_shortlist" in all_source
     assert "bootstrap.open_offer" in all_source
+    assert "bootstrap.generate_cover_letter" in all_source
+    assert "bootstrap.generate_personalized_cv" in all_source
     assert "bootstrap.DailyShortlistError" in all_source

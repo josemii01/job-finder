@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "mem0ai>=0.1",
+    "python-dotenv>=1.0",
     "openai>=3.66.0",
     "playwright>=1.65.3",
     "pydantic>=2.14.4",
@@ -82,6 +83,8 @@ ignore_imports = [
     "job_finder.bootstrap.linkedin_shortlist -> job_finder.infrastructure.browser.chrome_session",
     "job_finder.bootstrap.first_login -> job_finder.infrastructure.browser.chrome_session",
     "job_finder.bootstrap.open_offer -> job_finder.infrastructure.browser.chrome_session",
+    "job_finder.bootstrap.generate_cover_letter -> job_finder.infrastructure.ai.local_chat",
+    "job_finder.bootstrap.generate_personalized_cv -> job_finder.infrastructure.ai.local_chat",
 ]
 
 [[tool.importlinter.contracts]]

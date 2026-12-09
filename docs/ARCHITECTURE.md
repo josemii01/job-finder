@@ -16,7 +16,7 @@ Paquete Python `job_finder` (Python 3.13). Un solo proceso local; no hay API HTT
 | Infraestructura | `src/job_finder/infrastructure/` | `browser/`, `storage/`, `ai/` independientes entre sí. |
 | Shared | `src/job_finder/shared/` | Rutas de proyecto, catálogo mínimo de errores. Sin negocio. |
 | Platform | — | No aplica: un solo proceso en el equipo del titular; no hay carpeta. |
-| Raíz de composición | `src/job_finder/bootstrap/` | Cablea loaders, estado y fuentes. No lee `.env`. |
+| Raíz de composición | `src/job_finder/bootstrap/` | Cablea loaders, estado y fuentes. Al importar, carga `.env` de la raíz (sin override). |
 | Pruebas | `tests/` | Espejo por capa (`tests/domain/`, etc.). |
 
 ## Framework
