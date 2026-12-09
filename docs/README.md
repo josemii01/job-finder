@@ -24,5 +24,6 @@ Se trabaja **una fase cada vez**, en este orden. Tras Chrome (05) va **05b** (pe
 | 11 | [11-decisiones-y-resumen](11-decisiones-y-resumen/) | Marcar decisión (descartar / aplicado / pendiente) y resumen de la pasada |
 | 12 | [12-abrir-y-exportar](12-abrir-y-exportar/) | Abrir la ficha en Chrome dedicado y exportar la shortlist a Markdown |
 | 13 | [13-decisiones-manuales-y-export-rico](13-decisiones-manuales-y-export-rico/) | Paso 5 con dict de decisiones (sin marcar por defecto) y Markdown con más campos |
+| 14 | [14-documentos-candidatura](14-documentos-candidatura/) | Carta y CV personalizados por oferta (plantillas `.md`, IA local Qwen3.5-9B vía llama.cpp) |
 
 En cada carpeta: `SPEC.md`, `PLAN.md`, `TASKS.md`. Las casillas se marcan en el `TASKS.md` de esa fase.
