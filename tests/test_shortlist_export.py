@@ -1,11 +1,14 @@
 from datetime import UTC, datetime
 from pathlib import Path
 
+from job_finder.application.offer_state_store import OfferStatus
 from job_finder.bootstrap.export_daily_shortlist import export_daily_shortlist
 from job_finder.bootstrap.list_daily_shortlist import (
     DailyShortlistView,
     ShortlistItemView,
 )
+from job_finder.bootstrap.mark_offer import mark_offer
+from job_finder.infrastructure.storage.offer_state import SqliteOfferStateStore
 from job_finder.infrastructure.storage.shortlist_export import (
     ShortlistMarkdownItem,
     write_shortlist_markdown,
@@ -24,6 +27,7 @@ def test_write_shortlist_markdown_with_items(tmp_path: Path) -> None:
                 total=72,
                 url="https://www.linkedin.com/jobs/view/1",
                 offer_id="1",
+                decision="pendiente",
                 location="Madrid",
                 notes={"rol": 20, "stack": 15},
                 signals=("python", "remoto"),
@@ -38,6 +42,7 @@ def test_write_shortlist_markdown_with_items(tmp_path: Path) -> None:
     assert "Ubicación: Madrid" in text
     assert "Total: 72" in text
     assert "Id: 1" in text
+    assert "Decisión: pendiente" in text
     assert "rol: 20" in text
     assert "stack: 15" in text
     assert "python, remoto" in text
@@ -56,6 +61,7 @@ def test_write_shortlist_markdown_omits_empty_location(tmp_path: Path) -> None:
                 total=50,
                 url="https://www.linkedin.com/jobs/view/2",
                 offer_id="2",
+                decision="visto",
                 location="",
             ),
         ),
@@ -78,6 +84,14 @@ def test_export_daily_shortlist_overwrites_same_day(tmp_path: Path) -> None:
     first = path.read_text(encoding="utf-8")
     assert "Sin ofertas" in first
 
+    store = SqliteOfferStateStore(tmp_path / "data" / "offer-state.sqlite")
+    store.mark(
+        "9",
+        OfferStatus.SEEN,
+        at=datetime(2026, 12, 8, 14, 0, tzinfo=UTC),
+    )
+    mark_offer("9", "rechazado", project_root=tmp_path)
+
     view2 = DailyShortlistView(
         items=(
             ShortlistItemView(
@@ -98,6 +112,7 @@ def test_export_daily_shortlist_overwrites_same_day(tmp_path: Path) -> None:
     second = path.read_text(encoding="utf-8")
     assert "### 1. Role" in second
     assert "Id: 9" in second
+    assert "Decisión: rechazado" in second
     assert "Ubicación: Remote" in second
     assert "fit: 40" in second
     assert "go" in second
