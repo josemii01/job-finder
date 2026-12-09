@@ -11,6 +11,7 @@ class ShortlistMarkdownItem:
     total: int
     url: str
     offer_id: str
+    decision: str
     location: str = ""
     notes: dict[str, int] | None = None
     signals: tuple[str, ...] = ()
@@ -51,6 +52,7 @@ def write_shortlist_markdown(
                 lines.append(f"- Ubicación: {item.location.strip()}")
             lines.append(f"- Total: {item.total}")
             lines.append(f"- Id: {item.offer_id}")
+            lines.append(f"- Decisión: {item.decision}")
             lines.append(f"- Subnotas: {_format_notes(item.notes)}")
             lines.append(f"- Señales: {_format_signals(item.signals)}")
             lines.append(f"- URL: {item.url}")
