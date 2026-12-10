@@ -48,7 +48,14 @@ En OpenCode hay un `/comando` por skill en `.opencode/commands/` (p. ej. `/repo-
 - `README.md` — resumen y enlace a constitución
 - `docs/README.md` — índice de las diez fases
 - `docs/CICLO.md` — implementación por fase
-- `docs/CONSTITUTION.md` — objetivo, alcance y principios
+- `docs/CONSTITUTION.md` — objetivo, alcance, principios y datos personales
+- `docs/CONTRIBUTING.md` — ramas, verificación y contribución
+- `docs/DATOS.md` — registro orientativo de tratamiento de datos
+- `docs/dpia.md` — DPIA orientativa (art. 35 RGPD)
+- `docs/ai-act.md` — clasificación orientativa AI Act
+- `docs/system-card.md` — ficha del sistema
+- `docs/security.md` — threat model orientativo
+- `LICENSE` / `NOTICE` — licencia Apache 2.0 del repositorio
 - `docs/ARCHITECTURE.md` cuando exista
 - `docs/STYLE.md` cuando exista
 - `docs/COMMANDS.md` cuando exista
