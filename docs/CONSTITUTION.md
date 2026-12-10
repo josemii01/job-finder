@@ -34,6 +34,13 @@ Ayuda de búsqueda de empleo para **una sola persona**, en su ordenador. Recoge 
 6. **Prosa clara.** Documentación en español, sin citar números de issue ni URL de pull request en `README.md` ni en `docs/`.
 7. **Independencia de job-helper.** Este proyecto se reescribe; no se copia el código de referencias con GPL-3 u otras licencias que obliguen a derivar igual.
 
+## Datos personales
+
+- **Rol en el tratamiento:** responsable (titular del repositorio y del equipo donde corre el software).
+- **Interesados:** el propio titular; en textos de ofertas de LinkedIn pueden figurar datos de terceros (p. ej. reclutadores) sin que el producto persista un fichero dedicado a contactos de contratación.
+- **Categorías especiales:** no previstas en el diseño; el titular controla el contenido local de `profile.md`.
+- **Estado de la DPIA:** evaluación orientativa en [dpia.md](dpia.md), inventario en [DATOS.md](DATOS.md); no certifica cumplimiento ni sustituye asesoramiento jurídico.
+
 ## Huecos
 
 Ninguno. Cerrados el 2026-12-06:

@@ -2,7 +2,7 @@
 
 Ayuda personal de búsqueda de empleo. Recoge ofertas de **LinkedIn** (AI job search), las puntúa con reglas fijas y deja una shortlist de hasta cinco al día. Paquete Python: `job_finder` (Python 3.13, gestionado con [uv](https://docs.astral.sh/uv/)).
 
-Constitución (objetivo, alcance, principios): [docs/CONSTITUTION.md](docs/CONSTITUTION.md). Mapa de capas: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Qué se guarda y qué sale de la máquina (no es una DPIA formal): [docs/DATOS.md](docs/DATOS.md). Modelos de dominio con Pydantic (inmutables).
+Constitución (objetivo, alcance, principios): [docs/CONSTITUTION.md](docs/CONSTITUTION.md). Mapa de capas: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Qué se guarda y qué sale de la máquina: [docs/DATOS.md](docs/DATOS.md). DPIA orientativa (RGPD 35): [docs/dpia.md](docs/dpia.md). AI Act orientativo: [docs/ai-act.md](docs/ai-act.md). Ficha del sistema: [docs/system-card.md](docs/system-card.md). Threat model: [docs/security.md](docs/security.md). Contribución y ramas: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md). Licencia: [LICENSE](LICENSE) (Apache 2.0) y [NOTICE](NOTICE). Modelos de dominio con Pydantic (inmutables).
 
 Spec, plan y tasks van **por fase** en `docs/` (índice en `docs/README.md`). El ciclo (`docs/CICLO.md`) parte de esos tres ficheros: no los crea, no abre issues ni pull requests, y no usa git salvo que lo pidas.
 

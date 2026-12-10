@@ -1,6 +1,6 @@
 # Documentos de trabajo
 
-Constitución del proyecto: [CONSTITUTION.md](CONSTITUTION.md).
+Constitución del proyecto: [CONSTITUTION.md](CONSTITUTION.md). Contribución: [CONTRIBUTING.md](CONTRIBUTING.md). DPIA orientativa: [dpia.md](dpia.md). AI Act: [ai-act.md](ai-act.md). System card: [system-card.md](system-card.md). Seguridad: [security.md](security.md). Inventario de datos: [DATOS.md](DATOS.md).
 
 Cada fase tiene su spec, su plan y sus tasks. Cómo se implementa una fase (sin reescribir esos tres, sin git automático): [CICLO.md](CICLO.md). No hay issues ni pull requests de GitHub para el ciclo. Git solo cuando lo pida la persona.
 
