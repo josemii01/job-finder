@@ -92,7 +92,7 @@ Los plazos anteriores reflejan lo que hace el **código**; puedes acortarlos bor
 
 ## Limitaciones explícitas (huecos)
 
-- **No hay DPIA formal** redactada como evaluación de impacto regulada.
+- La **DPIA orientativa** está en [dpia.md](dpia.md); no certifica cumplimiento ni sustituye una evaluación formal ante la autoridad de control.
 - **No se verifica aquí** el DPA con OpenAI ni las condiciones de LinkedIn.
 - **No se audita** Qdrant, Mem0 ni OpenAI más allá de lo configurado en este proyecto.
 - Sin fase 08, **no hay** encargado de embeddings ni transferencia de perfil/ofertas a OpenAI por esta aplicación.
@@ -101,6 +101,8 @@ Si algo de lo anterior cambia en el código, actualiza este fichero y la fase 09
 
 ## Referencias en el proyecto
 
+- DPIA orientativa (art. 35): [dpia.md](dpia.md)
+- AI Act y system card: [ai-act.md](ai-act.md), [system-card.md](system-card.md)
 - Fase 03 (datos locales): `docs/03-datos-locales/SPEC.md`
 - Fase 08 (memoria): `docs/08-memoria/SPEC.md`
 - Spec de esta fase: `docs/09-datos-personales/SPEC.md`
